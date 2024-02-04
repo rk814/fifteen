@@ -1,0 +1,14 @@
+.container {
+    display: grid;
+    width: 320px;
+    /* grid-template-columns: repeat(4,1fr); */
+    gap: 0;
+    background-color: brown;
+    margin: 10% auto;
+}
+
+.tile {
+    /* width: 80px;
+    height:80px; */
+    background-color: blue;
+}
