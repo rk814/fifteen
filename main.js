@@ -1,12 +1,10 @@
 //number of tiles in one row
 TILE_NUMBER = 4
-TILE_WIDTH = 100
 
 
 function modifyGrid() {
-    const width = TILE_WIDTH * TILE_NUMBER
     let container = document.getElementById('main');
-    container.setAttribute('style', `grid-template-columns: repeat(${TILE_NUMBER},1fr); width:${width}px`);
+    container.setAttribute('style', `grid-template-columns: repeat(${TILE_NUMBER},1fr);`);
 }
 
 
@@ -18,8 +16,6 @@ function palceTiles() {
         tile.id = i;
         tile.textContent = i;
         tile.className = 'tile';
-
-        tile.setAttribute('style', `width:${TILE_WIDTH}px; height:${TILE_WIDTH}px;`);
         container.appendChild(tile);
     }
 }
