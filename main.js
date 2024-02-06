@@ -1,4 +1,4 @@
-TILE_NUMBER = 3; //number of tiles in one row
+TILE_NUMBER = 4; //number of tiles in one row
 M = 80; //modul
 
 function createPositionList() {

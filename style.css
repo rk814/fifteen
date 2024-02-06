@@ -1,21 +1,48 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f1f1f1;
+}
+
 .container {
+    box-sizing: content-box;
     position: relative;
     margin: 10% auto;
-    color:aliceblue;
+    border: 20px #fdb700 solid;
+    border-radius: 20px;
+    box-shadow: 0 0 10px 0 lightgrey;
+    background-color:#333;
 }
 
 .tile {
     position: absolute;
     width: 80px;
     height:80px;
-    background-color: blue;
+    background-color: #f1f1f1;
+    border-style: outset;
+    border-width: 6px;
+    border-color: #fdb700;
+    font-family: 'League Gothic', sans-serif;
+    font-size: 60px;
+    font-weight: 400;
+    color: #333;
+    text-align: center;
+    line-height: 68px;
+    cursor:default;
     transition: left 0.5s linear, top 0.5s linear;
+
 }
 
 #empty {
     position: absolute;
     width: 80px;
     height:80px;
-    background-color: rgba(15, 255, 7, 0.5);
     z-index: -1;
+}
+
+button {
+    background-color: fc0001;
+    background-color: 7aac0a;
 }
