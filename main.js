@@ -1,49 +1,66 @@
-//number of tiles in one row
-TILE_NUMBER = 4
+TILE_NUMBER = 4; //number of tiles in one row
+M = 80; //modul
 
-
-function modifyGrid() {
-    let container = document.getElementById('main');
-    container.setAttribute('style', `grid-template-columns: repeat(${TILE_NUMBER},1fr);`);
+function createPositionList() {
+    array = [];
+    for (y=0; y<TILE_NUMBER;y++) {
+        for (x=0; x<TILE_NUMBER;x++) {
+            array.push([x*M,y*M]);
+        }
+    }
+    return array;
 }
 
 
-function palceTiles() {
+function shuffle(array) {
+    for (i=array.length;i>=0;i--) {
+        let number = Math.random() * i | 0
+        let element = array[number];
+        array.splice(number,1)
+        array.push(element);
+    }
+    return;
+}
+
+
+function modifyContainer() {
+    let container = document.getElementById('main');
+    container.setAttribute('style', `width: ${TILE_NUMBER*M}px; height: ${TILE_NUMBER*M}px;`);
+}
+
+
+function palceTiles(positions) {
     const container = document.getElementById('main');
 
-    for (i=1;i<TILE_NUMBER**2;i++) {
+    for (i=0;i<TILE_NUMBER**2-1;i++) {
         let tile = document.createElement('div');
-        tile.id = i;
-        tile.textContent = i;
+        tile.id = i+1;
+        tile.textContent = i+1;
         tile.className = 'tile';
+        tile.style.left = positions[i][0]+'px';
+        tile.style.top = positions[i][1]+'px';
         container.appendChild(tile);
     }
 }
 
 
-function shuffle() {
-    let tiles = document.getElementsByClassName('tile');
-    console.log(tiles);
-    const container = document.getElementById('main');
-    for (i=tiles.length;i>=0;i--) {
-        container.appendChild(tiles[Math.random() * i | 0]);
-    }
-}
-
-
-function addEmptyTile() {
+function addEmptyTile(position) {
     const container = document.getElementById('main');
     let tile = document.createElement('div');
     tile.id = 'empty';
+    tile.style.left = position[0]+'px';
+    tile.style.top = position[1]+'px';
     container.appendChild(tile);
 }
 
 
 function setUp() {
-    modifyGrid()
-    palceTiles()
-    shuffle()
-    addEmptyTile()
+    modifyContainer()
+    positionList = createPositionList();
+    emptyTilePosition = positionList.pop();
+    shuffle(positionList);
+    palceTiles(positionList);
+    addEmptyTile(emptyTilePosition);
 }
 
 setUp()
