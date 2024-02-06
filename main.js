@@ -1,4 +1,4 @@
-TILE_NUMBER = 4; //number of tiles in one row
+TILE_NUMBER = 3; //number of tiles in one row
 M = 80; //modul
 
 function createPositionList() {
@@ -54,6 +54,44 @@ function addEmptyTile(position) {
 }
 
 
+function checkWin() {
+    const container = document.getElementById('main');
+    tiles = container.children;
+    for (i=0;i<tiles.length - 1;i++) {
+        if ((parseInt(tiles[i].style.left) === createPositionList()[i][0]) &&
+            (parseInt(tiles[i].style.top) === createPositionList()[i][1])) {
+            console.log(`${tiles[i].textContent} on rigth position`);
+        } else {
+            return 0;
+        }
+        
+    }
+    console.log('You won!')
+    return 1;
+}
+
+
+function addEvent() {
+    const container = document.getElementById('main');
+ 
+    container.addEventListener('click', (e)=> {
+        let emptyTile = document.getElementById('empty');
+        let emptyLeft = parseInt(emptyTile.style.left), emptyTop = parseInt(emptyTile.style.top);    
+
+        let target = e.target;
+        let targetLeft = parseInt(target.style.left), targetTop = parseInt(target.style.top);
+
+        if ((targetLeft - emptyLeft === 0 && Math.abs(targetTop - emptyTop) === M) ||
+            (Math.abs(targetLeft - emptyLeft) === M && targetTop - emptyTop === 0)) {
+                [target.style.left, emptyTile.style.left] = [emptyTile.style.left, target.style.left];
+                [target.style.top, emptyTile.style.top] = [emptyTile.style.top, target.style.top];
+
+            if (checkWin()) setTimeout(()=>{window.alert('You won!')}, 1000);
+            }
+    })
+}
+
+
 function setUp() {
     modifyContainer()
     positionList = createPositionList();
@@ -61,6 +99,7 @@ function setUp() {
     shuffle(positionList);
     palceTiles(positionList);
     addEmptyTile(emptyTilePosition);
+    addEvent();
 }
 
 setUp()
