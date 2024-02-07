@@ -24,13 +24,14 @@ function shuffle(array) {
 
 
 function modifyContainer() {
-    let container = document.getElementById('main');
+    const container = document.getElementById('main');
     container.setAttribute('style', `width: ${TILE_NUMBER*M}px; height: ${TILE_NUMBER*M}px;`);
 }
 
 
 function palceTiles(positions) {
-    const container = document.getElementById('main');
+    let container = document.getElementById('main');
+    container.innerHTML = '';
 
     for (i=0;i<TILE_NUMBER**2-1;i++) {
         let tile = document.createElement('div');
@@ -71,7 +72,7 @@ function checkWin() {
 }
 
 
-function addEvent() {
+function addTilesEvent() {
     const container = document.getElementById('main');
  
     container.addEventListener('click', (e)=> {
@@ -86,9 +87,59 @@ function addEvent() {
                 [target.style.left, emptyTile.style.left] = [emptyTile.style.left, target.style.left];
                 [target.style.top, emptyTile.style.top] = [emptyTile.style.top, target.style.top];
 
-            if (checkWin()) setTimeout(()=>{window.alert('You won!')}, 1000);
-            }
+            if (checkWin()) setTimeout(()=>{
+                const messageBox = document.getElementById('message-box');
+                messageBox.textContent = 'Congratulations, You won!'
+            }, 100);
+        }
     })
+}
+
+
+function changeColor(color) {
+    const container = document.getElementById('main');
+    container.style.borderColor = color;
+    const tiles = container.children;
+    for (const tile of tiles) tile.style.borderColor = color;
+}
+
+
+function addLevelEvent() {
+    const levels = document.getElementById('levels');
+    levels.addEventListener('click', (e)=>{
+        let currentLevel = TILE_NUMBER
+        switch (e.target.id) {
+            case 'easy': TILE_NUMBER = 3;
+                break; 
+            case 'medium':
+                TILE_NUMBER = 4;
+                break; 
+            case 'hard': 
+                TILE_NUMBER = 5;
+                break;
+        }
+        if (currentLevel!==TILE_NUMBER) {
+            setUp();
+            changeColor(getComputedStyle(e.target).backgroundColor);
+        }
+    })
+}
+
+function addResetEvent() {
+    const reset = document.getElementById('reset');
+    reset.addEventListener('click',()=>{
+        setUp();
+        let color
+        switch (TILE_NUMBER) {
+            case 3: color = getComputedStyle(document.getElementById('easy')).backgroundColor;
+                break;
+            case 4: color = getComputedStyle(document.getElementById('medium')).backgroundColor;
+                break;
+            case 5: color = getComputedStyle(document.getElementById('hard')).backgroundColor;
+                break;
+        }
+        changeColor(color);
+    });
 }
 
 
@@ -99,7 +150,12 @@ function setUp() {
     shuffle(positionList);
     palceTiles(positionList);
     addEmptyTile(emptyTilePosition);
-    addEvent();
 }
 
-setUp()
+
+addEventListener('load',function() {
+    setUp()
+    addTilesEvent();
+    addResetEvent();
+    addLevelEvent();
+});
