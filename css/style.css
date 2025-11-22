@@ -1,0 +1,130 @@
+/* Reset */
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+/*Global*/
+:root {
+    --tile-size: 80px;
+    --easy-color: #7aac0a;
+    --medium-color: #fdb700;
+    --hard-color: #fc0001;
+}
+
+body {
+    background-color: #f1f1f1;
+    color: #333;
+    font-family: Calibri, "Trebuchet MS", sans-serif;
+}
+
+button {
+    width: 120px;
+    height: 60px;
+    border-color: transparent;
+    border-radius: 20px;
+    font-size: 25px;
+    font-weight: normal;
+    text-align: center;
+    line-height: 30px;
+    color: white;
+    background-color: #333;
+    box-shadow: 0 0 10px 0 lightgrey;
+}
+
+button:hover {
+    box-shadow: 0 0 10px 0 #444;
+}
+
+button:active {
+    border: 2px solid white;
+}
+
+/*Game*/
+
+.container {
+    min-height: 600px;
+}
+
+.game-container {
+    box-sizing: content-box;
+    position: relative;
+    margin: 10% auto 5%;
+    border-width: 20px;
+    border-style: solid;
+    border-radius: 20px;
+    box-shadow: 0 0 10px 0 lightgrey;
+    background-color: #333;
+}
+
+.game-tile {
+    position: absolute;
+    width: var(--tile-size);
+    height: var(--tile-size);
+    background-color: #f1f1f1;
+    border-style: outset;
+    border-width: 6px;
+    font-family: "League Gothic", sans-serif;
+    font-weight: 400;
+    font-size: 60px;
+    text-align: center;
+    line-height: 68px;
+    cursor: default;
+    transition: left 0.5s linear, top 0.5s linear;
+}
+
+.game-tile#empty {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    z-index: -1;
+}
+
+.game-message-box {
+    height: 40px;
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 5%;
+}
+
+/*Menu*/
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+}
+
+.menu-level {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.menu-level-button {
+    width: 60px;
+}
+
+button#easy {
+    background-color: var(--easy-color);
+}
+
+button#medium {
+    background-color: var(--medium-color);
+}
+
+button#hard {
+    background-color: var(--hard-color);
+}
+
+button.current-level {
+    font-weight: 700;
+}

@@ -1,1 +1,4 @@
-temp/
+.idea/
+coverage/
+node_modules/
+img_psd/
