@@ -10,8 +10,5 @@
   "scripts": {
     "test": "jest"
   },
-  "type": "module",
-  "jest": {
-    "testEnvironment": "jsdom"
-  }
+  "type": "module"
 }
