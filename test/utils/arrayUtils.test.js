@@ -1,10 +1,7 @@
-/**
- * @jest-environment jsdom
- */
+import {popRandom} from "../../js/utils/arrayUtils.js";
 
-import {popRandomElement} from "../js/boardSetup.js";
 
-describe("popRandomElement", () => {
+describe("pop random elements", () => {
     let randomSpy
 
     beforeEach(() => {
@@ -17,23 +14,23 @@ describe("popRandomElement", () => {
     afterEach(() => randomSpy.mockRestore())
 
 
-    test("getElementWhenArrayHasOneElement", () => {
+    test("should return element when array has only one element", () => {
         const array = [9]
-        expect(popRandomElement(array)).toBe(9)
+        expect(popRandom(array)).toBe(9)
         expect(Math.random).toHaveBeenCalled()
     })
 
-    test("getAllElementsWhenExecuteManyTimesInRandomOrder", () => {
+    test("should return all elements in continue requests", () => {
         const array = [1, 2, 3]
         const initialElements = [...array]
 
-        const actual1 = popRandomElement(array);
+        const actual1 = popRandom(array);
         expect(initialElements).toContain(actual1)
         expect(array).not.toContain(actual1)
-        const actual2 = popRandomElement(array);
+        const actual2 = popRandom(array);
         expect(initialElements).toContain(actual2)
         expect(array).not.toContain(actual2)
-        const actual3 = popRandomElement(array);
+        const actual3 = popRandom(array);
         expect(initialElements).toContain(actual3)
         expect(array).not.toContain(actual3)
 
@@ -43,9 +40,9 @@ describe("popRandomElement", () => {
         expect(Math.random).toHaveBeenCalledTimes(3)
     })
 
-    test("getUndefinedWhenArrayIsEmpty", () => {
+    test("should return undefined when array is empty", () => {
         const array = []
-        expect(popRandomElement(array)).toBeUndefined()
+        expect(popRandom(array)).toBeUndefined()
         expect(Math.random).toHaveBeenCalled()
     })
 })

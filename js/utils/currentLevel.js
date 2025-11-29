@@ -1,26 +1,25 @@
-import {LEVELS} from "../init.js";
-
 export class CurrentLevel {
-    set(newLevel) {
-        this.value = newLevel
+    constructor(levels) {
+        this._levels = levels
     }
 
-    setByName(name){
-        if (!(name in LEVELS)){
+    set(name){
+        if (!(name in this._levels)){
             throw new Error("No such level found")
         }
-        this.value = LEVELS[name]
+        this.value = this._levels[name]
     }
 
     get id() {
-        return this.value.id
+        return this.value?.id
     }
 
     get boardSize() {
-        return this.value.boardSize
+        return this.value?.boardSize
     }
 
+    // todo remove
     get color() {
-        return this.value.color
+        return this.value?.color
     }
 }

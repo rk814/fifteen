@@ -1,13 +1,12 @@
-import {LEVELS} from "../init.js";
-
-export function readColorsFormCSS() {
-    const root = document.documentElement
-    const style = window.getComputedStyle(root)
-
-    LEVELS.easy.color = style.getPropertyValue("--easy-color").trim()
-    LEVELS.medium.color = style.getPropertyValue("--medium-color").trim()
-    LEVELS.hard.color = style.getPropertyValue("--hard-color").trim()
-}
+// todo move this logic to css
+// export function readColorsFormCSS() {
+//     const root = document.documentElement
+//     const style = window.getComputedStyle(root)
+//
+//     for (const level of Object.keys(LEVELS)) {
+//         LEVELS[level].color = style.getPropertyValue(`--${LEVELS[level].id}-color`).trim()
+//     }
+// }
 
 export function readTileSizeFromCSS() {
     const el = document.createElement("div")
