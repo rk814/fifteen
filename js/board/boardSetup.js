@@ -1,13 +1,14 @@
-import {currentLevel} from "./startGame.js";
-import {readTileSizeFromCSS} from "./utils/cssReader.js";
+import {currentLevel} from "../startGame.js";
+import {readTileSizeFromCSS} from "../utils/cssReader.js";
+import {popRandom} from "../utils/arrayUtils.js";
 
-const container = document.querySelector('.game-container')
 
+let container
 
 // todo changing size and pos during resize ????
 
-
 export function createBoard() {
+    container = document.querySelector('.game-container')
     const tileSize = readTileSizeFromCSS()
     const positions = createTilesPositions(tileSize)
     const emptyTilePosition = positions.pop()
@@ -19,15 +20,6 @@ export function createBoard() {
     createEmptyTile(emptyTilePosition)
 }
 
-export function restartBoard() {
-    resetBoard()
-    createBoard()
-}
-
-function resetBoard() {
-    container.innerHTML = ''
-}
-
 function setBoardSize(tileSize) {
     container.setAttribute('style',
         `width: ${currentLevel.boardSize * tileSize}px;
@@ -35,7 +27,8 @@ function setBoardSize(tileSize) {
 }
 
 function setBoardColor() {
-    container.style.borderColor = currentLevel.color
+    const level = currentLevel.id
+    container.classList.add(`js-${level}-border-color`)
 }
 
 function boldActiveLevelButton() {
@@ -49,7 +42,7 @@ function boldActiveLevelButton() {
     })
 }
 
-export function createTilesPositions(tileSize) {
+function createTilesPositions(tileSize) {
     const array = [];
     for (let y = 0; y < currentLevel.boardSize; y++) {
         for (let x = 0; x < currentLevel.boardSize; x++) {
@@ -59,17 +52,10 @@ export function createTilesPositions(tileSize) {
     return array
 }
 
-export function popRandomElement(array) {
-    const index = Math.random() * array.length | 0
-    const [randomElement] = array.splice(index, 1)
-    return randomElement
-}
-
-
 function createTiles(positions) {
-    let i = positions.length + 1
+    let i = positions.length - 1
     while (positions.length > 0) {
-        const position = popRandomElement(positions)
+        const position = popRandom(positions)
         createTile(position, String(i + 1), String(i + 1))
         i--
     }
@@ -84,8 +70,7 @@ function createTile(position, id, text = "") {
     tile.id = id
     tile.textContent = text
     tile.className = 'game-tile'
-    tile.style.left = position[0] + 'px'
-    tile.style.top = position[1] + 'px'
-    tile.style.borderColor = currentLevel.color
+    tile.style.left = `${position[0]}px`
+    tile.style.top = `${position[1]}px`
     container.appendChild(tile)
 }
