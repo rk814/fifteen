@@ -1,15 +1,14 @@
 import {CurrentLevel} from "./utils/currentLevel.js"
-import {createBoard} from "./boardSetup.js"
+import {createBoard} from "./board/boardSetup.js"
 import {addGameEvents} from "./gameEvents.js"
 
-export {startGame, currentLevel}
+
+export let currentLevel
 
 
-const currentLevel = new CurrentLevel()
-
-
-function startGame(defaultLevel) {
-    currentLevel.set(defaultLevel)
+export function startGame(config) {
+    currentLevel = new CurrentLevel(config.LEVELS)
+    currentLevel.set(config.DEFAULT_LEVEL)
 
     addEventListener('load', () => {
         createBoard()
