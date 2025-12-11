@@ -60,6 +60,7 @@ button:active {
     border-width: 20px;
     border-style: solid;
     border-radius: 20px;
+    border-color: #0074D9; /*todo programmatically*/
     box-shadow: 0 0 10px 0 lightgrey;
     background-color: #333;
 }
@@ -71,6 +72,7 @@ button:active {
     background-color: #f1f1f1;
     border-style: outset;
     border-width: 6px;
+    border-color: inherit;
     font-family: "League Gothic", sans-serif;
     font-weight: 400;
     font-size: 60px;
@@ -127,4 +129,16 @@ button#hard {
 
 button.current-level {
     font-weight: 700;
+}
+
+.js-easy-border-color {
+    border-color: var(--easy-color);
+}
+
+.js-medium-border-color {
+    border-color: var(--medium-color);
+}
+
+.js-hard-border-color {
+    border-color: var(--hard-color);
 }
