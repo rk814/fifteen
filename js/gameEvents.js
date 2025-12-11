@@ -1,11 +1,13 @@
 import {currentLevel} from "./startGame.js"
-import {restartBoard} from "./boardSetup.js";
 import {readTileSizeFromCSS} from "./utils/cssReader.js";
+import {restartBoard} from "./board/restartBoard.js";
 
+// split into two files
 
-const container = document.querySelector('.game-container')
+let container
 
 export function addGameEvents() {
+    container = document.querySelector('.game-container')
     addTilesEvents()
     addLevelButtonsEvents()
     addResetButtonEvent()
@@ -51,27 +53,16 @@ function showCongratsIfVictory() {
     }, 100);
 }
 
-// // todo incremental test
-// function isVictory() {
-//     const tiles = container.children;
-//     for (let i = 0; i < tiles.length - 1; i++) {
-//         if ((parseInt(tiles[i].style.left) === createTilesPositions()[i][0]) && // todo fix no currentLevel!!!
-//             (parseInt(tiles[i].style.top) === createTilesPositions()[i][1])) {
-//             console.log(`${tiles[i].textContent} on right position`);
-//         } else {
-//             return 0;
-//         }
-//
-//     }
-//     console.log('You won!')
-//     return 1;
-// }
-// todo incremental test - test
+// todo refactor
 function isVictory() {
     const tiles = container.children;
     let previousTile = null
     for (const tile of tiles) {
-        if (!((tile.style.left >= previousTile?.style.left ?? 0) && (tile.style.top >= previousTile?.style.top ?? 0))) {
+        if (previousTile === null) {
+            previousTile = tile
+            continue
+        }
+        if ((tile.style.top < previousTile.style.top) || (tile.style.top === previousTile.style.top && tile.style.left < previousTile.style.left)) {
             return false;
         }
         previousTile = tile
@@ -83,7 +74,9 @@ function isVictory() {
 
 function addResetButtonEvent() {
     const reset = document.getElementById('reset')
-    reset.addEventListener('click', () => restartBoard())
+    reset.addEventListener('click', () => {
+        restartBoard()
+    })
 }
 
 function addLevelButtonsEvents() {
@@ -92,7 +85,7 @@ function addLevelButtonsEvents() {
         const button = event.target
         const level = button.id
         if (!button.classList.contains("current-level") && button.classList.contains("menu-level-button")) {
-            currentLevel.setByName(level)
+            currentLevel.set(level)
             restartBoard();
         }
     })
