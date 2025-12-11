@@ -53,11 +53,12 @@ function createTilesPositions(tileSize) {
 }
 
 function createTiles(positions) {
-    let i = positions.length - 1
-    while (positions.length > 0) {
+    const numTiles = positions.length
+    let i = 0
+    while (i < numTiles) {
         const position = popRandom(positions)
         createTile(position, String(i + 1), String(i + 1))
-        i--
+        i++
     }
 }
 

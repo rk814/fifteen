@@ -34,13 +34,12 @@ describe("setup board", () => {
 
 
         afterEach(() => {
-            jest.restoreAllMocks()
+            jest.clearAllMocks()
         })
 
 
         test("board should have a proper size", async () => {
             const {createBoard} = await import("../js/board/boardSetup.js")
-            console.log(currentLevel.boardSize);
             createBoard()
 
             expect(container.style.width).toBe("200px")
