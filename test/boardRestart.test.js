@@ -12,8 +12,9 @@ describe("boardRestart", () => {
 
 
     beforeEach(() => {
-        document.body.innerHTML = "<div class='game-container'></div>" +
-            "<button class='menu-level-button js-hard-border-color'></button>"
+        document.body.innerHTML = "<div class='game-container js-hard-border-color'>" +
+            "<button class='menu-level-button'></button>" +
+            "</div>"
         container = document.querySelector(".game-container")
     })
 

@@ -17,9 +17,4 @@ export class CurrentLevel {
     get boardSize() {
         return this.value?.boardSize
     }
-
-    // todo remove
-    get color() {
-        return this.value?.color
-    }
 }
