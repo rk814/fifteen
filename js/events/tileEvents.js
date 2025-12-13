@@ -1,4 +1,5 @@
 import {readTileSizeFromCSS} from "../utils/cssReader.js";
+import {Position} from "../utils/position.js";
 
 
 let container
@@ -9,11 +10,11 @@ export function addTilesEvents() {
     container.addEventListener('click', (event) => {
 
         const emptyTile = document.getElementById('empty')
-        const [emptyX, emptyY] = getTilePosition(emptyTile) // todo create pos object ???
+        const emptyPos = getTilePosition(emptyTile)
         const nTile = event.target
-        const [targetX, targetY] = getTilePosition(nTile)
+        const targetPos = getTilePosition(nTile)
 
-        if (isMoveValid(emptyX, emptyY, targetX, targetY)) {
+        if (isMoveValid(emptyPos, targetPos)) {
             swapTilesPositions(nTile, emptyTile);
             showCongratsIfVictory();
         }
@@ -21,14 +22,14 @@ export function addTilesEvents() {
 }
 
 function getTilePosition(target) {
-    return [parseInt(target.style.left), parseInt(target.style.top)];
+    return new Position(parseInt(target.style.left), parseInt(target.style.top));
 }
 
-function isMoveValid(emptyX, emptyY, targetX, targetY) {
+function isMoveValid(emptyPos, targetPos) {
     const tileSize = readTileSizeFromCSS()
 
-    return (targetX - emptyX === 0 && Math.abs(targetY - emptyY) === tileSize) ||
-        (Math.abs(targetX - emptyX) === tileSize && targetY - emptyY === 0);
+    return (targetPos.x - emptyPos.x === 0 && Math.abs(targetPos.y - emptyPos.y) === tileSize) ||
+        (Math.abs(targetPos.x - emptyPos.x) === tileSize && targetPos.y - emptyPos.y === 0);
 }
 
 function swapTilesPositions(nTile, emptyTile) {
