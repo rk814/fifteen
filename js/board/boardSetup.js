@@ -52,16 +52,12 @@ function createTilesPositions(tileSize) {
 
 function createTiles(positions) {
     const numTiles = positions.length
-    let i = 0
-    while (i < numTiles) {
+    let number = 1
+    while (number <= numTiles) {
         const position = popRandom(positions)
-        createTile(position, String(i + 1), String(i + 1))
-        i++
+        createTile(position, String(number), String(number))
+        number++
     }
-}
-
-function createEmptyTile(position) {
-    createTile(position, "empty")
 }
 
 function createTile(position, id, text = "") {
@@ -72,4 +68,8 @@ function createTile(position, id, text = "") {
     tile.style.left = `${position[0]}px`
     tile.style.top = `${position[1]}px`
     container.appendChild(tile)
+}
+
+function createEmptyTile(position) {
+    createTile(position, "empty")
 }
