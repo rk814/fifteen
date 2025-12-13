@@ -15,7 +15,7 @@ describe("startGame", () => {
     test("start game", async () => {
         const {createBoard} = await import( "../js/board/boardSetup.js")
         const {addGameEvents} = await import( "../js/events/gameEvents.js")
-        const {startGame} = await import( "../js/startGame.js")
+        const {startGame} = await import( "../js/game/startGame.js")
         const {CurrentLevel} = await import( "../js/utils/currentLevel.js")
 
         const config = {

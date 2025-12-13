@@ -1,6 +1,6 @@
 import {addGameEvents} from "../js/events/gameEvents.js";
 
-jest.mock("../js/startGame.js", () => ({
+jest.mock("../js/game/startGame.js", () => ({
     currentLevel: {
         set: jest.fn()
     }
@@ -10,7 +10,7 @@ jest.mock("../js/board/restartBoard.js", () => ({restartBoard: jest.fn()}))
 
 import {restartBoard} from "../js/board/restartBoard.js"
 
-import {currentLevel} from "../js/startGame.js"
+import {currentLevel} from "../js/game/startGame.js"
 
 describe("game events", () => {
     let container

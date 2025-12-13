@@ -1,4 +1,4 @@
-jest.mock("../js/startGame.js", () => ({currentLevel: jest.fn()}))
+jest.mock("../js/game/startGame.js", () => ({currentLevel: jest.fn()}))
 
 jest.mock("../js/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn()}))
 
@@ -11,7 +11,7 @@ jest.mock("../js/utils/arrayUtils.js", () => ({
     }
 }))
 
-import {currentLevel} from "../js/startGame.js";
+import {currentLevel} from "../js/game/startGame.js";
 
 import {readTileSizeFromCSS} from "../js/utils/cssReader.js";
 
@@ -71,7 +71,7 @@ describe("setup board", () => {
             expect(numberedTiles.length).toBe(15)
         })
         test("board should have 8 tiles when board size is 3", async () => {
-            const {currentLevel} = await import("../js/startGame.js")
+            const {currentLevel} = await import("../js/game/startGame.js")
             currentLevel.boardSize.x = 3
             currentLevel.boardSize.y = 3
             const {createBoard} = await import("../js/board/boardSetup.js")

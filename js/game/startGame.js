@@ -1,6 +1,6 @@
-import {CurrentLevel} from "./utils/currentLevel.js"
-import {createBoard} from "./board/boardSetup.js"
-import {addGameEvents} from "./events/gameEvents.js"
+import {CurrentLevel} from "../utils/currentLevel.js"
+import {createBoard} from "../board/boardSetup.js"
+import {addGameEvents} from "../events/gameEvents.js"
 
 
 export let currentLevel

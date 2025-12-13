@@ -1,5 +1,5 @@
 import {restartBoard} from "../board/restartBoard.js";
-import {currentLevel} from "../startGame.js";
+import {currentLevel} from "../game/startGame.js";
 
 
 export function addResetButtonEvent() {

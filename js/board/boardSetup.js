@@ -1,4 +1,4 @@
-import {currentLevel} from "../startGame.js";
+import {currentLevel} from "../game/startGame.js";
 import {readTileSizeFromCSS} from "../utils/cssReader.js";
 import {popRandom} from "../utils/arrayUtils.js";
 
