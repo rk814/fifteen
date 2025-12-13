@@ -22,7 +22,7 @@ export function addTilesEvents() {
 }
 
 function getTilePosition(target) {
-    return new Position(parseInt(target.style.left), parseInt(target.style.top));
+    return Position.fromElementStyle(target);
 }
 
 function isMoveValid(emptyPos, targetPos) {

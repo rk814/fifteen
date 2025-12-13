@@ -96,10 +96,10 @@ describe("setup board", () => {
 
             for (let i = 0; i < tiles.length; i++) {
                 let currentTile = tiles[i];
-                const currentTilePos = new Position(parseInt(currentTile.style.left), parseInt(currentTile.style.top)) // todo move to pos as constructor
+                const currentTilePos = Position.fromElementStyle(currentTile)
                 for (let j = i + 1; j < tiles.length; j++) {
                     const nextTile = tiles[j]
-                    const nextTilePos = new Position(parseInt(nextTile.style.left), parseInt(nextTile.style.top))
+                    const nextTilePos = Position.fromElementStyle(nextTile)
                     expect(currentTilePos.compareTo(nextTilePos)).not.toEqual(0)
                 }
             }
@@ -113,9 +113,9 @@ describe("setup board", () => {
             const result = []
             for (let i = 1; i < tiles.length; i++) {
                 const previousTile = tiles[i - 1];
-                const previousTilePos = new Position(parseInt(previousTile.style.left), parseInt(previousTile.style.top))
+                const previousTilePos = Position.fromElementStyle(previousTile)
                 const currentTile = tiles[i]
-                const currentTilesPos = new Position(parseInt(currentTile.style.left), parseInt(currentTile.style.top))
+                const currentTilesPos = Position.fromElementStyle(currentTile)
                 result.push(currentTilesPos.compareTo(previousTilePos))
             }
             expect(result.every(n => n === 1)).toBeFalsy()
@@ -130,9 +130,9 @@ describe("setup board", () => {
             const result = []
             for (let i = 1; i < tiles.length; i++) {
                 const previousTile = tiles[i - 1];
-                const previousTilePos = new Position(parseInt(previousTile.style.left), parseInt(previousTile.style.top))
+                const previousTilePos = Position.fromElementStyle(previousTile)
                 const currentTile = tiles[i]
-                const currentTilesPos = new Position(parseInt(currentTile.style.left), parseInt(currentTile.style.top))
+                const currentTilesPos = Position.fromElementStyle(currentTile)
                 result.push(currentTilesPos.compareTo(previousTilePos))
             }
             expect(result.some(n => n === 0)).toBeFalsy()

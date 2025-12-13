@@ -7,6 +7,10 @@ export class Position {
         this.#y = y
     }
 
+    static fromElementStyle(element){
+        return new Position(parseInt(element.style.left), parseInt(element.style.top))
+    }
+
     get x() {
         return this.#x
     }
