@@ -1,10 +1,24 @@
 import {Position} from "../../js/utils/position.js"
+import {describe, test, expect} from "@jest/globals";
 
 describe("position class", () => {
     test("should return position as array", () => {
         const pos = new Position(0, 1)
 
         expect(pos.asArray()).toEqual([0, 1])
+    })
+
+    test.each([
+        [0, 0, 0],
+        [1, 0, 1],
+        [0, 1, 1],
+        [1, 1, Math.sqrt(2)],
+        [10, 7, Math.sqrt(149)]
+    ])("should return position vector length", (x, y, expected) => {
+        const pos = new Position(x, y)
+
+        const actual = pos.length
+        expect(actual).toBeCloseTo(expected)
     })
 
     test("position 1,2 should be greater then pos 0,1", () => {
@@ -35,10 +49,19 @@ describe("position class", () => {
         expect(pos1.compareTo(pos2)).toEqual(0)
     })
 
-    test("should throw an error when comparing to object of other class", ()=>{
+    test("should throw an error when comparing to object of other class", () => {
         const pos1 = new Position(0, 2)
-        const pos2 = [1,2]
+        const pos2 = [1, 2]
 
-        expect(()=>pos1.compareTo(pos2)).toThrow(Error)
+        expect(() => pos1.compareTo(pos2)).toThrow(Error)
+    })
+
+    test("should subtract two positions", () => {
+        const pos1 = new Position(5, 10)
+        const pos2 = new Position(2, 2)
+
+        const actual = pos1.subtract(pos2)
+
+        expect(actual).toEqual(new Position(3, 8))
     })
 })

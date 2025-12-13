@@ -15,14 +15,16 @@ export class Position {
         return this.#y
     }
 
+    get length() {
+        return Math.sqrt(Math.pow(this.#x, 2) + Math.pow(this.#y, 2))
+    }
+
     asArray() {
         return [this.#x, this.#y]
     }
 
     compareTo(other) {
-        if (!(other instanceof Position)) {
-            throw new Error("This is not instance of Position")
-        }
+        this.#validateClass(other);
         if (this.#y > other.y || (this.#y === other.y && this.#x > other.x)) {
             return 1
         }
@@ -30,5 +32,16 @@ export class Position {
             return -1
         }
         return 0
+    }
+
+    subtract(other) {
+        this.#validateClass(other)
+        return new Position(this.#x - other.x, this.#y - other.y)
+    }
+
+    #validateClass(other) {
+        if (!(other instanceof Position)) {
+            throw new Error("This is not instance of Position")
+        }
     }
 }

@@ -1,3 +1,5 @@
+import {describe, jest, test, beforeEach, afterEach, expect} from "@jest/globals";
+
 jest.mock("../js/game/startGame.js", () => ({currentLevel: jest.fn()}))
 
 jest.mock("../js/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn()}))

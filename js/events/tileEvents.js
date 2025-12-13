@@ -11,11 +11,11 @@ export function addTilesEvents() {
 
         const emptyTile = document.getElementById('empty')
         const emptyPos = getTilePosition(emptyTile)
-        const nTile = event.target
-        const targetPos = getTilePosition(nTile)
+        const targetTile = event.target
+        const targetPos = getTilePosition(targetTile)
 
         if (isMoveValid(emptyPos, targetPos)) {
-            swapTilesPositions(nTile, emptyTile);
+            swapTilesPositions(targetTile, emptyTile);
             showCongratsIfVictory();
         }
     })
@@ -27,14 +27,14 @@ function getTilePosition(target) {
 
 function isMoveValid(emptyPos, targetPos) {
     const tileSize = readTileSizeFromCSS()
+    const moveVector = targetPos.subtract(emptyPos)
 
-    return (targetPos.x - emptyPos.x === 0 && Math.abs(targetPos.y - emptyPos.y) === tileSize) ||
-        (Math.abs(targetPos.x - emptyPos.x) === tileSize && targetPos.y - emptyPos.y === 0);
+    return moveVector.length === tileSize
 }
 
-function swapTilesPositions(nTile, emptyTile) {
-    [nTile.style.left, emptyTile.style.left] = [emptyTile.style.left, nTile.style.left];
-    [nTile.style.top, emptyTile.style.top] = [emptyTile.style.top, nTile.style.top]
+function swapTilesPositions(targetTile, emptyTile) {
+    [targetTile.style.left, emptyTile.style.left] = [emptyTile.style.left, targetTile.style.left];
+    [targetTile.style.top, emptyTile.style.top] = [emptyTile.style.top, targetTile.style.top]
 }
 
 function showCongratsIfVictory() {
@@ -48,11 +48,10 @@ function isVictory() {
     const tiles = container.children
 
     for (let i = 1; i < tiles.length; i++) {
-        const previousTile = tiles[i - 1]
-        const currentTile = tiles[i]
-        if ((currentTile.style.top < previousTile.style.top) ||
-            (currentTile.style.top === previousTile.style.top && currentTile.style.left < previousTile.style.left)) {
-            return false;
+        const previousPos = getTilePosition(tiles[i - 1])
+        const currentPos = getTilePosition(tiles[i])
+        if (currentPos.compareTo(previousPos) !== 1) {
+            return false
         }
     }
     console.log('You won!')

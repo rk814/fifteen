@@ -5,8 +5,6 @@ import {popRandom} from "../utils/arrayUtils.js";
 
 let container
 
-// todo changing size and pos during resize ????
-
 export function createBoard() {
     container = document.querySelector('.game-container')
     const tileSize = readTileSizeFromCSS()
