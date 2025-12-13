@@ -1,4 +1,4 @@
-import {addGameEvents} from "../js/gameEvents.js";
+import {addGameEvents} from "../js/events/gameEvents.js";
 
 jest.mock("../js/startGame.js", () => ({
     currentLevel: {

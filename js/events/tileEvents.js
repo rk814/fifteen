@@ -1,20 +1,11 @@
-import {currentLevel} from "./startGame.js"
-import {readTileSizeFromCSS} from "./utils/cssReader.js";
-import {restartBoard} from "./board/restartBoard.js";
+import {readTileSizeFromCSS} from "../utils/cssReader.js";
 
-// split into two files
 
 let container
 
-export function addGameEvents() {
+export function addTilesEvents() {
     container = document.querySelector('.game-container')
-    addTilesEvents()
-    addLevelButtonsEvents()
-    addResetButtonEvent()
-}
 
-
-function addTilesEvents() {
     container.addEventListener('click', (event) => {
 
         const emptyTile = document.getElementById('empty')
@@ -32,7 +23,6 @@ function addTilesEvents() {
 function getTilePosition(target) {
     return [parseInt(target.style.left), parseInt(target.style.top)];
 }
-
 
 function isMoveValid(emptyX, emptyY, targetX, targetY) {
     const tileSize = readTileSizeFromCSS()
@@ -70,23 +60,4 @@ function isVictory() {
     }
     console.log('You won!')
     return true;
-}
-
-function addResetButtonEvent() {
-    const reset = document.getElementById('reset')
-    reset.addEventListener('click', () => {
-        restartBoard()
-    })
-}
-
-function addLevelButtonsEvents() {
-    const levels = document.querySelector('.menu-level')
-    levels.addEventListener('click', (event) => {
-        const button = event.target
-        const level = button.id
-        if (!button.classList.contains("current-level") && button.classList.contains("menu-level-button")) {
-            currentLevel.set(level)
-            restartBoard();
-        }
-    })
 }

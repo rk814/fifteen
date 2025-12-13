@@ -6,7 +6,7 @@ jest.mock("../js/utils/currentLevel.js", () => ({
 jest.mock("../js/board/boardSetup.js", () => ({
     createBoard: jest.fn()
 }))
-jest.mock("../js/gameEvents.js", () => ({
+jest.mock("../js/events/gameEvents.js", () => ({
     addGameEvents: jest.fn()
 }))
 
@@ -14,7 +14,7 @@ jest.mock("../js/gameEvents.js", () => ({
 describe("startGame", () => {
     test("start game", async () => {
         const {createBoard} = await import( "../js/board/boardSetup.js")
-        const {addGameEvents} = await import( "../js/gameEvents.js")
+        const {addGameEvents} = await import( "../js/events/gameEvents.js")
         const {startGame} = await import( "../js/startGame.js")
         const {CurrentLevel} = await import( "../js/utils/currentLevel.js")
 
