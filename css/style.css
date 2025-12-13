@@ -60,7 +60,6 @@ button:active {
     border-width: 20px;
     border-style: solid;
     border-radius: 20px;
-    border-color: #0074D9; /*todo programmatically*/
     box-shadow: 0 0 10px 0 lightgrey;
     background-color: #333;
 }
