@@ -22,8 +22,8 @@ export function createBoard() {
 
 function setBoardSize(tileSize) {
     container.setAttribute('style',
-        `width: ${currentLevel.boardSize * tileSize}px;
-        height: ${currentLevel.boardSize * tileSize}px;`)
+        `width: ${currentLevel.boardSize.x * tileSize}px;
+        height: ${currentLevel.boardSize.y * tileSize}px;`)
 }
 
 function setBoardColor() {
@@ -44,8 +44,8 @@ function boldActiveLevelButton() {
 
 function createTilesPositions(tileSize) {
     const array = [];
-    for (let y = 0; y < currentLevel.boardSize; y++) {
-        for (let x = 0; x < currentLevel.boardSize; x++) {
+    for (let y = 0; y < currentLevel.boardSize.y; y++) {
+        for (let x = 0; x < currentLevel.boardSize.x; x++) {
             array.push([x * tileSize, y * tileSize])
         }
     }
