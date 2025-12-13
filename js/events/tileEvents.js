@@ -43,20 +43,16 @@ function showCongratsIfVictory() {
     }, 100);
 }
 
-// todo refactor
 function isVictory() {
-    const tiles = container.children;
-    let previousTile = null
-    for (const tile of tiles) {
-        if (previousTile === null) {
-            previousTile = tile
-            continue
-        }
-        if ((tile.style.top < previousTile.style.top) || (tile.style.top === previousTile.style.top && tile.style.left < previousTile.style.left)) {
+    const tiles = container.children
+
+    for (let i = 1; i < tiles.length; i++) {
+        const previousTile = tiles[i - 1]
+        const currentTile = tiles[i]
+        if ((currentTile.style.top < previousTile.style.top) ||
+            (currentTile.style.top === previousTile.style.top && currentTile.style.left < previousTile.style.left)) {
             return false;
         }
-        previousTile = tile
-
     }
     console.log('You won!')
     return true;
