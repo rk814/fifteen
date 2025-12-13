@@ -1,4 +1,5 @@
 import {describe, jest, test, beforeEach, afterEach, expect} from "@jest/globals";
+import {Position} from "../js/utils/position.js";
 
 jest.mock("../js/game/startGame.js", () => ({currentLevel: jest.fn()}))
 
@@ -72,6 +73,7 @@ describe("setup board", () => {
             const numberedTiles = allTiles.filter(tile => tile.textContent.match(/\d{1,2}/))
             expect(numberedTiles.length).toBe(15)
         })
+
         test("board should have 8 tiles when board size is 3", async () => {
             const {currentLevel} = await import("../js/game/startGame.js")
             currentLevel.boardSize.x = 3
@@ -83,6 +85,7 @@ describe("setup board", () => {
             const numberedTiles = allTiles.filter(tile => tile.textContent.match(/\d{1,2}/))
             expect(numberedTiles.length).toBe(8)
         })
+
         test("board should have 1 empty tile", async () => {
             const {createBoard} = await import("../js/board/boardSetup.js")
             createBoard()
@@ -90,16 +93,59 @@ describe("setup board", () => {
             const emptyTile = Array.from(container.children).filter(child => child.id === "empty")
             expect(emptyTile.length).toBe(1)
         })
-        test.skip("all tiles should have unique positions", async () => {
+
+        test("all tiles should have unique positions", async () => {
+            const {createBoard} = await import("../js/board/boardSetup.js") // todo move to top
+            createBoard()
+
+            const tiles = container.children
+
+            for (let i = 0; i < tiles.length; i++) {
+                let currentTile = tiles[i];
+                const currentTilePos = new Position(parseInt(currentTile.style.left), parseInt(currentTile.style.top)) // todo move to pos as constructor
+                for (let j = i + 1; j < tiles.length; j++) {
+                    const nextTile = tiles[j]
+                    const nextTilePos = new Position(parseInt(nextTile.style.left), parseInt(nextTile.style.top))
+                    expect(currentTilePos.compareTo(nextTilePos)).not.toEqual(0)
+                }
+            }
+        })
+
+        test("tiles should have shuffled positions", async () => {
             const {createBoard} = await import("../js/board/boardSetup.js")
             createBoard()
 
-            const allTiles = container.children
-            // todo after adding pos
+            const tiles = container.children
+
+            const result = []
+            for (let i = 1; i < tiles.length; i++) {
+                const previousTile = tiles[i - 1];
+                const previousTilePos = new Position(parseInt(previousTile.style.left), parseInt(previousTile.style.top))
+                const currentTile = tiles[i]
+                const currentTilesPos = new Position(parseInt(currentTile.style.left), parseInt(currentTile.style.top))
+                result.push(currentTilesPos.compareTo(previousTilePos))
+            }
+            expect(result.every(n => n === 1)).toBeFalsy()
+            expect(result.every(n => n === -1)).toBeFalsy()
         })
-        test.skip("tiles should have shuffled positions", () => {
-            // todo after adding pos
+
+        test("any two tiles should not have the same position", async () => {
+            const {createBoard} = await import("../js/board/boardSetup.js")
+            createBoard()
+
+            const tiles = container.children
+
+            const result = []
+            for (let i = 1; i < tiles.length; i++) {
+                const previousTile = tiles[i - 1];
+                const previousTilePos = new Position(parseInt(previousTile.style.left), parseInt(previousTile.style.top))
+                const currentTile = tiles[i]
+                const currentTilesPos = new Position(parseInt(currentTile.style.left), parseInt(currentTile.style.top))
+                result.push(currentTilesPos.compareTo(previousTilePos))
+            }
+            expect(result.some(n => n === 0)).toBeFalsy()
         })
+
         test("empty tile should be on last position", async () => {
             const {createBoard} = await import("../js/board/boardSetup.js")
             createBoard()
