@@ -1,6 +1,7 @@
 import {currentLevel} from "../game/startGame.js";
 import {readTileSizeFromCSS} from "../utils/cssReader.js";
 import {popRandom} from "../utils/arrayUtils.js";
+import {Position} from "../utils/position.js";
 
 
 let container
@@ -44,7 +45,7 @@ function createTilesPositions(tileSize) {
     const array = [];
     for (let y = 0; y < currentLevel.boardSize.y; y++) {
         for (let x = 0; x < currentLevel.boardSize.x; x++) {
-            array.push([x * tileSize, y * tileSize])
+            array.push(new Position(x * tileSize, y * tileSize))
         }
     }
     return array
@@ -65,8 +66,8 @@ function createTile(position, id, text = "") {
     tile.id = id
     tile.textContent = text
     tile.className = 'game-tile'
-    tile.style.left = `${position[0]}px`
-    tile.style.top = `${position[1]}px`
+    tile.style.left = `${position.x}px`
+    tile.style.top = `${position.y}px`
     container.appendChild(tile)
 }
 
