@@ -7,8 +7,9 @@ export class Position {
         this.#y = y
     }
 
-    static fromElementStyle(element){
-        return new Position(parseInt(element.style.left), parseInt(element.style.top))
+    static fromElementStyle(element) {
+        return new Position(parseInt(element.style?.left ?? element.style?.right ?? 0),
+            parseInt(element.style?.top ?? element.style?.bottom ?? 0))
     }
 
     get x() {

@@ -8,6 +8,36 @@ describe("position class", () => {
         expect(pos.asArray()).toEqual([0, 1])
     })
 
+    describe("fromElementStyle", () => {
+        test("should create position from left and top values", ()=>{
+            const element = document.createElement("div")
+            element.style.left = "1px"
+            element.style.top = "2px"
+
+            const actual = Position.fromElementStyle(element);
+
+            expect(actual).toEqual(new Position(1,2))
+        })
+
+        test("should create position from bottom and right values", ()=>{
+            const element = document.createElement("div")
+            element.style.right = "1px"
+            element.style.bottom = "2px"
+
+            const actual = Position.fromElementStyle(element);
+
+            expect(actual).toEqual(new Position(1,2))
+        })
+
+        test("should create position 0,0 when non values are present", ()=>{
+            const element = document.createElement("div")
+
+            const actual = Position.fromElementStyle(element);
+
+            expect(actual).toEqual(new Position(0,0))
+        })
+    })
+
     test.each([
         [0, 0, 0],
         [1, 0, 1],
