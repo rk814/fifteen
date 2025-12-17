@@ -1,16 +1,16 @@
-import {addGameEvents} from "../js/events/gameEvents.js";
+import {addGameEvents} from "../src/events/gameEvents.js";
 
-jest.mock("../js/game/startGame.js", () => ({
+jest.mock("../src/game/startGame.js", () => ({
     currentLevel: {
         set: jest.fn()
     }
 }))
-jest.mock("../js/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn(() => 80)}))
-jest.mock("../js/board/restartBoard.js", () => ({restartBoard: jest.fn()}))
+jest.mock("../src/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn(() => 80)}))
+jest.mock("../src/board/restartBoard.js", () => ({restartBoard: jest.fn()}))
 
-import {restartBoard} from "../js/board/restartBoard.js"
+import {restartBoard} from "../src/board/restartBoard.js"
 
-import {currentLevel} from "../js/game/startGame.js"
+import {currentLevel} from "../src/game/startGame.js"
 
 describe("game events", () => {
     let container

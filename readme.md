@@ -20,7 +20,7 @@ The game uses a configuration file that allows you to customize several elements
 
 Example of configuration file for 2 levels with easy as default level:
 ```js
-// fifteen.config.js
+// fifteen.config.src
 
 const config = {
     LEVELS: {

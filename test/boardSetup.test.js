@@ -1,11 +1,11 @@
 import {describe, jest, test, beforeEach, afterEach, expect} from "@jest/globals"
-import {Position} from "../js/utils/position.js"
+import {Position} from "../src/utils/position.js"
 
-jest.mock("../js/game/startGame.js", () => ({currentLevel: jest.fn()}))
+jest.mock("../src/game/startGame.js", () => ({currentLevel: jest.fn()}))
 
-jest.mock("../js/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn()}))
+jest.mock("../src/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn()}))
 
-jest.mock("../js/utils/arrayUtils.js", () => ({
+jest.mock("../src/utils/arrayUtils.js", () => ({
     popRandom: (array) => {
         const pseudoRandomIndex = [0, 1, 1, 0, 4, 3, 6, 2, 6, 9, 0, 10, 8, 12, 4, 7]
         const size = array.length
@@ -14,11 +14,11 @@ jest.mock("../js/utils/arrayUtils.js", () => ({
     }
 }))
 
-import {currentLevel} from "../js/game/startGame.js"
+import {currentLevel} from "../src/game/startGame.js"
 
-import {readTileSizeFromCSS} from "../js/utils/cssReader.js"
+import {readTileSizeFromCSS} from "../src/utils/cssReader.js"
 
-import {createBoard} from "../js/board/boardSetup.js"
+import {createBoard} from "../src/board/boardSetup.js"
 
 describe("setup board", () => {
     describe("create board", () => {

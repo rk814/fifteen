@@ -1,5 +1,6 @@
 {
   "name": "fifteen",
+  "private": true,
   "devDependencies": {
     "@babel/core": "^7.28.5",
     "@babel/preset-env": "^7.28.5",
@@ -11,7 +12,8 @@
     "webpack-cli": "^6.0.1"
   },
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "build": "webpack"
   },
   "type": "module"
 }

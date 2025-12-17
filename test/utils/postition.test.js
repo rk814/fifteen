@@ -1,4 +1,4 @@
-import {Position} from "../../js/utils/position.js"
+import {Position} from "../../src/utils/position.js"
 import {describe, test, expect} from "@jest/globals";
 
 describe("position class", () => {
