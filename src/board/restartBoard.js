@@ -16,7 +16,7 @@ function removeTiles() {
 function removeButtonColors() {
     const classList = container.classList
     for (const className of classList) {
-        if (className.startsWith("src") && className.endsWith("border-color")) {
+        if (className.startsWith("js") && className.endsWith("border-color")) {
             classList.remove(className)
         }
     }
