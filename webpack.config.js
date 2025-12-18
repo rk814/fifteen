@@ -1,6 +1,7 @@
 import path from "node:path"
 import {fileURLToPath} from "node:url"
 import CopyPlugin from "copy-webpack-plugin"
+import HtmlWebpackPlugin from "html-webpack-plugin";
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -14,10 +15,13 @@ export default {
         path: path.resolve(__dirname, 'dist'),
     },
     plugins: [
+        new HtmlWebpackPlugin({
+            template: './src/index.html',
+        }),
         new CopyPlugin({
             patterns: [
-                { from: "src/styles", to: "styles" },
-                { from: "src/assets", to: "assets" }
+                {from: "src/styles", to: "styles"},
+                {from: "src/assets", to: "assets"}
             ],
         }),
     ]
