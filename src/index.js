@@ -1,4 +1,4 @@
-import {startGame} from "./game/startGame.js";
+import {startGame} from "./moduls/game/startGame.js";
 import {default as config} from "./fifteen.config.js";
 
 

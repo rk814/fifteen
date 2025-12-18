@@ -1,10 +1,10 @@
 import {jest} from "@jest/globals"
-import {restartBoard} from "../src/board/restartBoard.js";
+import {restartBoard} from "../src/moduls/board/restartBoard.js";
 
-jest.mock("../src/board/boardSetup.js");
+jest.mock("../src/moduls/board/createBoard.js");
 
 
-import {createBoard} from "../src/board/boardSetup.js";
+import {createBoard} from "../src/moduls/board/createBoard.js";
 
 
 describe("boardRestart", () => {

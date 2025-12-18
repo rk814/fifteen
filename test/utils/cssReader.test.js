@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 
-import {readTileSizeFromCSS} from "../../src/utils/cssReader.js"
+import {readTileSizeFromCSS} from "../../src/moduls/utils/cssReader.js"
 
 
 describe("read tile size from css", () => {

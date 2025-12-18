@@ -1,22 +1,22 @@
 const mockInstance = ({set: jest.fn()})
 
-jest.mock("../src/utils/currentLevel.js", () => ({
+jest.mock("../src/moduls/utils/currentLevel.js", () => ({
     CurrentLevel: jest.fn(() => mockInstance)
 }))
-jest.mock("../src/board/boardSetup.js", () => ({
+jest.mock("../src/moduls/board/createBoard.js", () => ({
     createBoard: jest.fn()
 }))
-jest.mock("../src/events/gameEvents.js", () => ({
+jest.mock("../src/moduls/events/gameEvents.js", () => ({
     addGameEvents: jest.fn()
 }))
 
 
 describe("startGame", () => {
     test("start game", async () => {
-        const {createBoard} = await import( "../src/board/boardSetup.js")
-        const {addGameEvents} = await import( "../src/events/gameEvents.js")
-        const {startGame} = await import( "../src/game/startGame.js")
-        const {CurrentLevel} = await import( "../src/utils/currentLevel.js")
+        const {createBoard} = await import( "../src/moduls/board/createBoard.js")
+        const {addGameEvents} = await import( "../src/moduls/events/gameEvents.js")
+        const {startGame} = await import( "../src/moduls/game/startGame.js")
+        const {CurrentLevel} = await import( "../src/moduls/utils/currentLevel.js")
 
         const config = {
             LEVELS: {},

@@ -1,5 +1,5 @@
 # 15
-![overview](./img/overview.png)
+![overview](img/overview.png)
 ## Overview
 **15** is a classic sliding puzzle game, most likely created in the 19th century. 
 It consists of 15 numbered tiles placed in a 4×4 grid, with one tile missing. The empty space allows adjacent tiles to slide into it.

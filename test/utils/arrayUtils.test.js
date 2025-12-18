@@ -1,4 +1,4 @@
-import {popRandom} from "../../src/utils/arrayUtils.js";
+import {popRandom} from "../../src/moduls/utils/arrayUtils.js";
 
 
 describe("pop random elements", () => {

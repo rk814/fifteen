@@ -1,5 +1,5 @@
 import {CurrentLevel} from "../utils/currentLevel.js"
-import {createBoard} from "../board/boardSetup.js"
+import {createBoard} from "../board/createBoard.js"
 import {addGameEvents} from "../events/gameEvents.js"
 
 

@@ -1,4 +1,4 @@
-import {createBoard} from "./boardSetup.js";
+import {createBoard} from "./createBoard.js";
 
 let container
 
