@@ -28,11 +28,19 @@ class Board {
         this.tileSize = tileSize
     }
 
-    getHtmlPosition(tileNumber) {
+    get position() {
+        return this.#positions
+    }
+
+    set position(positions) {
+        this.#positions = positions
+    }
+
+    getHTMLPosition(tileNumber) {
         // todo
     }
 
-    getTileByHtmlPosition(position) {
+    getTileByHTMLPosition(position) {
         // todo
     }
 
