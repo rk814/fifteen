@@ -11,7 +11,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   startGame: () => (/* binding */ startGame)
 /* harmony export */ });
 /* harmony import */ var _utils_currentLevel_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2);
-/* harmony import */ var _board_boardSetup_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3);
+/* harmony import */ var _board_createBoard_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3);
 /* harmony import */ var _events_gameEvents_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(7);
 
 
@@ -26,7 +26,7 @@ function startGame(config) {
     currentLevel.set(config.DEFAULT_LEVEL)
 
     addEventListener('load', () => {
-        ;(0,_board_boardSetup_js__WEBPACK_IMPORTED_MODULE_1__.createBoard)()
+        ;(0,_board_createBoard_js__WEBPACK_IMPORTED_MODULE_1__.createBoard)()
         ;(0,_events_gameEvents_js__WEBPACK_IMPORTED_MODULE_2__.addGameEvents)()
     })
 }
@@ -310,7 +310,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   restartBoard: () => (/* binding */ restartBoard)
 /* harmony export */ });
-/* harmony import */ var _boardSetup_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3);
+/* harmony import */ var _createBoard_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3);
 
 
 let container
@@ -319,7 +319,7 @@ function restartBoard() {
     container = document.querySelector('.game-container')
     removeTiles()
     removeButtonColors()
-    ;(0,_boardSetup_js__WEBPACK_IMPORTED_MODULE_0__.createBoard)()
+    ;(0,_createBoard_js__WEBPACK_IMPORTED_MODULE_0__.createBoard)()
 }
 
 function removeTiles() {
@@ -329,7 +329,7 @@ function removeTiles() {
 function removeButtonColors() {
     const classList = container.classList
     for (const className of classList) {
-        if (className.startsWith("src") && className.endsWith("border-color")) {
+        if (className.startsWith("js") && className.endsWith("border-color")) {
             classList.remove(className)
         }
     }
@@ -494,13 +494,13 @@ var __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
 (() => {
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _game_startGame_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1);
+/* harmony import */ var _moduls_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1);
 /* harmony import */ var _fifteen_config_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(11);
 
 
 
 
-(0,_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.startGame)(_fifteen_config_js__WEBPACK_IMPORTED_MODULE_1__["default"])
+(0,_moduls_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.startGame)(_fifteen_config_js__WEBPACK_IMPORTED_MODULE_1__["default"])
 })();
 
 /******/ })()
