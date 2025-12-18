@@ -1,5 +1,6 @@
 import path from "node:path"
 import {fileURLToPath} from "node:url"
+import CopyPlugin from "copy-webpack-plugin"
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -12,4 +13,12 @@ export default {
         filename: 'main.js',
         path: path.resolve(__dirname, 'dist'),
     },
+    plugins: [
+        new CopyPlugin({
+            patterns: [
+                { from: "src/styles", to: "styles" },
+                { from: "src/assets", to: "assets" }
+            ],
+        }),
+    ]
 }
