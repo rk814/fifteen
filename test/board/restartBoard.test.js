@@ -1,10 +1,10 @@
-import {jest} from "@jest/globals"
-import {restartBoard} from "../src/moduls/board/restartBoard.js";
+import {afterEach, beforeEach, describe, expect, jest, test} from "@jest/globals"
+import {restartBoard} from "../../src/modules/board/restartBoard.js";
 
-jest.mock("../src/moduls/board/createBoard.js");
+jest.mock("../../src/modules/board/createBoard.js");
 
 
-import {createBoard} from "../src/moduls/board/createBoard.js";
+import {createBoard} from "../../src/modules/board/createBoard.js";
 
 
 describe("boardRestart", () => {
@@ -12,7 +12,7 @@ describe("boardRestart", () => {
 
 
     beforeEach(() => {
-        document.body.innerHTML = "<div class='game-container src-hard-border-color'>" +
+        document.body.innerHTML = "<div class='game-container js-hard-border-color'>" +
             "<button class='menu-level-button'></button>" +
             "</div>"
         container = document.querySelector(".game-container")
@@ -33,10 +33,11 @@ describe("boardRestart", () => {
             expect(container.innerHTML).toEqual("")
             expect(createBoard).toHaveBeenCalled()
         })
+
         test("board should have removed coloring", () => {
             restartBoard()
 
-            expect(container.classList.contains("src-hard-border-color")).toBeFalsy()
+            expect(container.classList.contains("js-hard-border-color")).toBeFalsy()
         })
     })
 })

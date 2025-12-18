@@ -1,4 +1,4 @@
-import {CurrentLevel} from "../../src/moduls/utils/currentLevel.js";
+import {CurrentLevel} from "../../src/modules/utils/currentLevel.js";
 
 
 describe("current level class", () => {

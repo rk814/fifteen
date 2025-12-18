@@ -1,18 +1,16 @@
-import {addGameEvents} from "../src/moduls/events/gameEvents.js";
+import {describe, jest, test, beforeEach, afterEach, expect} from "@jest/globals"
+import {addGameEvents} from "../../src/modules/events/gameEvents.js";
 
-jest.mock("../src/moduls/game/startGame.js", () => ({
+jest.mock("../../src/modules/game/startGame.js", () => ({
     currentLevel: {
         set: jest.fn()
     }
 }))
-jest.mock("../src/moduls/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn(() => 80)}))
-jest.mock("../src/moduls/board/restartBoard.js", () => ({restartBoard: jest.fn()}))
+jest.mock("../../src/modules/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn(() => 80)}))
+jest.mock("../../src/modules/board/restartBoard.js", () => ({restartBoard: jest.fn()}))
 
-import {restartBoard} from "../src/moduls/board/restartBoard.js"
 
-import {currentLevel} from "../src/moduls/game/startGame.js"
-
-describe("game events", () => {
+describe("tile events", () => {
     let container
 
     beforeEach(() => {
@@ -24,8 +22,6 @@ describe("game events", () => {
             "<div id='empty' class='game-tile' style='left:400px; top:400px'></div>" +
             "</div>" +
             "<div class='menu-level'>" +
-            "<button class='menu-level-button current-level' id='easy'>E</button>" +
-            "<button class='menu-level-button' id='hard'>E</button>" +
             "<button class='menu-reset-button' id='reset'>Reset</button>" +
             "<div id=\"game-message-box\"></div>" +
             "</div></body>"
@@ -108,36 +104,5 @@ describe("game events", () => {
         expect(tile.style.top).toEqual("260px")
         expect(empty.style.left).toEqual("400px")
         expect(empty.style.top).toEqual("400px")
-    })
-
-    test("should start new game on chosen level", () => {
-        const button = document.querySelector("#hard")
-        const clickEvent = new Event("click", {bubbles: true})
-        currentLevel.id = "easy"
-
-        button.dispatchEvent(clickEvent)
-
-        expect(restartBoard).toHaveBeenCalled()
-        expect(currentLevel.set).toHaveBeenCalledWith("hard")
-    })
-
-    test("should do nothing if clicked on current level", () => {
-        const button = document.querySelector("#easy")
-        const clickEvent = new Event("click", {bubbles: true})
-        currentLevel.id = "easy"
-
-        button.dispatchEvent(clickEvent)
-
-        expect(restartBoard).toHaveBeenCalledTimes(0)
-        expect(currentLevel.set).not.toHaveBeenCalled()
-    })
-
-    test("should restart game on th same level", () => {
-        const button = document.querySelector("#reset")
-        const clickEvent = new Event("click", {bubbles: false})
-
-        button.dispatchEvent(clickEvent)
-
-        expect(restartBoard).toHaveBeenCalled()
     })
 })
