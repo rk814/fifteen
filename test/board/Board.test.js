@@ -1,3 +1,5 @@
+// todo mock printer
+
 describre("Board", () => {
 
     const getInvertions = (positions) => {
@@ -13,52 +15,8 @@ describre("Board", () => {
     }
 
 
-    test("constructor", () => {
-        // into create board?
-    })
-
-    test.each([
-        [0, "0px", "40px"],
-        [2, "40px", "0px"],
-        [5, "40px", "80px"],
-        [7, "40px", "40px"],
-        [8, "80px", "80px"],
-    ])("getHTMLPosition", (tile, expectedX, expectedY) => {
-        const board = new Board(3, 3, 40)
-        board.position = [3, 6, 1, 0, 8, 7, 2, 4, 5]
-
-        const actual = board.getHTMLPosition(tile)
-
-        assert(actual).toEqual([expectedX, expectedY])
-    })
-
-    test.each([
-        [["0px", "40px"], 0],
-        [["40px", "0px"], 2],
-        [["40px", "80px"], 5],
-        [["40px", "40px"], 7],
-        [["80px", "80px"], 8]
-    ])("getTileByHTMLPosition", (position, expected) => {
-        const board = new Board(3, 3, 40)
-        board.position = [3, 6, 1, 0, 8, 7, 2, 4, 5]
-
-        const actual = board.getTileByHTMLPosition(position)
-
-        assert(actual).toEqual(expected)
-    })
-
-    test("updateBoardDimensions", () => {
-        const board = new Board(1, 1, 40)
-
-        board.updateBoardDimensions(2, 3, 20)
-
-        essert(board.width).toEqual(2)
-        essert(board.height).toEqual(3)
-        essert(board.tileSize).toEqual(20)
-    })
-
-    test("createNewBoard should genearate unique and random positions", () => {
-        const board = new Board(3, 3, 40)
+    test("constructor should genearate unique and random positions", () => {
+        const board = new Board(3, 3)
 
         board.createNewBoard
 
@@ -67,8 +25,8 @@ describre("Board", () => {
         assert(board.position.sort).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
     })
 
-    test("createNewBoard should generete solvable puzzles for the simplest case", () => {
-        const board = new Board(2, 2, 20)
+    test("constructor should generete solvable puzzles for the simplest case", () => {
+        const board = new Board(2, 2)
 
         board.createNewBoard()
 
@@ -91,8 +49,8 @@ describre("Board", () => {
         )
     })
 
-    test("createNewBoard should generate solvable puzzles for odd width", () => {
-        const board = new Board(5, 5, 40)
+    test("constructor should generate solvable puzzles for odd width", () => {
+        const board = new Board(5, 5)
         board.createNewBoard()
 
         const invertions = getInvertions(board.positions)
@@ -100,8 +58,8 @@ describre("Board", () => {
         assert(invertions % 2 === 0).toBeTrupth
     })
 
-    test("createNewBoard should generate solvable puzzles for even width", () => {
-        const board = new Board(4, 4, 40)
+    test("connstructor should generate solvable puzzles for even width", () => {
+        const board = new Board(4, 4)
         board.createNewBoard()
 
         const invertions = getInvertions(board.positions)
@@ -109,5 +67,42 @@ describre("Board", () => {
         emptyRow = 4 - Math.floor(board.positions.indexOf(0) / 4)
 
         assert((invertions + emptyRow) % 2 === 0).toBeTrupth
+    })
+
+    test.each([
+        [0, "0px", "40px"],
+        [2, "40px", "0px"],
+        [5, "40px", "80px"],
+        [7, "40px", "40px"],
+        [8, "80px", "80px"],
+    ])("getHTMLPosition", (tile, expectedX, expectedY) => {
+        const board = new Board(3, 3)
+        board.position = [3, 6, 1, 0, 8, 7, 2, 4, 5]
+
+        const actual = board.getHTMLPosition(tile)
+
+        assert(actual).toEqual([expectedX, expectedY])
+    })
+
+    test.each([
+        [["0px", "40px"], 0],
+        [["40px", "0px"], 2],
+        [["40px", "80px"], 5],
+        [["40px", "40px"], 7],
+        [["80px", "80px"], 8]
+    ])("getTileByHTMLPosition", (position, expected) => {
+        const board = new Board(3, 3)
+        board.position = [3, 6, 1, 0, 8, 7, 2, 4, 5]
+
+        const actual = board.getTileByHTMLPosition(position)
+
+        assert(actual).toEqual(expected)
+    })
+
+    test("updateTileWidth", () => {
+        const board = new Board(3, 3)
+        board.updateTileWidth()
+
+        essert(printer).toHaveBeenCalledTimes(2)
     })
 })
