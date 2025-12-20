@@ -19,28 +19,41 @@
  *   - Tile 8 is at position 8 (bottom-right corner)
  */
 class Board {
+    #printer = new PositionPrinter()
     #positions = []
+    #width
+    #height
 
-    constructor(width, height, tileSize) {
-        // ??? seter with update ?
-        this.width = width
-        this.height = height
-        this.tileSize = tileSize
+    constructor(width, height) {
+        this.#width = width
+        this.#height = height
+        this.#createNewBoard()
     }
 
-    getHtmlPosition(tileNumber) {
-        // todo
+
+    get position() {
+        return this.#positions
     }
 
-    getTileByHtmlPosition(position) {
-        // todo
+    set position(positions) {
+        this.#positions = positions
     }
 
-    updateBoardDimensions() {
-        // todo - instead of constructor?
+    getHTMLPosition(tileNumber) {
+        // todo fn login
+        return this.#printer.getHTMLPosition(x, y)
     }
 
-    createNewBoard() {
+    getTileByHTMLPosition(position) {
+        // todo fn login
+        return this.#printer.fromHTMLPosition(x, y)
+    }
+
+    updateTileWidth() {
+        this.#printer.updateTileWidth()
+    }
+
+    #createNewBoard() {
         // while loop until solvable board
     }
 
