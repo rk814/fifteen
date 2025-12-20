@@ -1,3 +1,7 @@
+import {PositionPrinter} from "./PositionPrinter.js"
+
+export {Board}
+
 /**
  * 15-puzzle game board.
  *
@@ -31,17 +35,17 @@ class Board {
     }
 
 
-    get position() {
+    get positions() {
         return this.#positions
     }
 
-    set position(positions) {
+    set positions(positions) {
         this.#positions = positions
     }
 
     getHTMLPosition(tileNumber) {
         // todo fn login
-        return this.#printer.getHTMLPosition(x, y)
+        return this.#printer.toHTMLPosition(x, y)
     }
 
     getTileByHTMLPosition(position) {

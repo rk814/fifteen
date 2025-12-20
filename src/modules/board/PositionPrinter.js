@@ -1,10 +1,13 @@
 import { readTileSizeFromCSS } from "../utils/cssReader"
 
+export {PositionPrinter}
+
+
 class PositionPrinter {
     #tileWidth
 
     constructor() {
-        this.updateTileWidth
+        this.updateTileWidth()
     }
 
 

@@ -1,36 +1,37 @@
-// todo mock printer
+import {Board} from "../../src/modules/board/Board.js"
+import {test, describe, expect, jest} from "@jest/globals"
+import * as assert from "node:assert"
 
-describre("Board", () => {
+const printerMock = jest.mock("../../src/modules/board/PositionPrinter.js")
 
-    const getInvertions = (positions) => {
-        let invertions = 0
+
+describe("Board", () => {
+
+    const getInversions = (positions) => {
+        let inversions = 0
         for (let i = 0; i < positions.length; i++) {
             for (let j = i + 1; i < positions.length; j++) {
                 if (positions[i] > positions[j]) {
-                    invertions++
+                    inversions++
                 }
             }
         }
-        return invertions
+        return inversions
     }
 
 
-    test("constructor should genearate unique and random positions", () => {
+    test("constructor should generate unique and random positions", () => {
         const board = new Board(3, 3)
 
-        board.createNewBoard
-
-        assert(board.position.length).toEqual(9)
-        assert(board.position).not.toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
-        assert(board.position.sort).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
+        expect(board.positions.length).toEqual(9)
+        expect(board.positions).not.toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
+        expect(board.positions.sort).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
     })
 
-    test("constructor should generete solvable puzzles for the simplest case", () => {
+    test("constructor should generate solvable puzzles for the simplest case", () => {
         const board = new Board(2, 2)
 
-        board.createNewBoard()
-
-        assert(board.position).any(
+        expect(board.positions).any(
             [1, 2, 3, 0],
             [1, 2, 0, 2],
             [2, 1, 0, 3],
@@ -39,7 +40,7 @@ describre("Board", () => {
             [3, 2, 0, 1],
         )
 
-        assert(board.position).not.any(
+        assert(board.positions).not.any(
             [1, 2, 0, 3],
             [1, 3, 2, 0],
             [2, 1, 3, 0],
@@ -51,22 +52,20 @@ describre("Board", () => {
 
     test("constructor should generate solvable puzzles for odd width", () => {
         const board = new Board(5, 5)
-        board.createNewBoard()
 
-        const invertions = getInvertions(board.positions)
+        const inversions = getInversions(board.positions)
 
-        assert(invertions % 2 === 0).toBeTrupth
+        expect(inversions % 2 === 0).toBeTruthy()
     })
 
-    test("connstructor should generate solvable puzzles for even width", () => {
+    test("constructor should generate solvable puzzles for even width", () => {
         const board = new Board(4, 4)
-        board.createNewBoard()
 
-        const invertions = getInvertions(board.positions)
+        const inversions = getInversions(board.positions)
 
-        emptyRow = 4 - Math.floor(board.positions.indexOf(0) / 4)
+        const emptyRow = 4 - Math.floor(board.positions.indexOf(0) / 4)
 
-        assert((invertions + emptyRow) % 2 === 0).toBeTrupth
+        expect((inversions + emptyRow) % 2 === 0).toBeTruthy()
     })
 
     test.each([
@@ -96,13 +95,13 @@ describre("Board", () => {
 
         const actual = board.getTileByHTMLPosition(position)
 
-        assert(actual).toEqual(expected)
+        expect(actual).toEqual(expected)
     })
 
     test("updateTileWidth", () => {
         const board = new Board(3, 3)
         board.updateTileWidth()
 
-        essert(printer).toHaveBeenCalledTimes(2)
+        expect(printerMock).toHaveBeenCalledTimes(2)
     })
 })
