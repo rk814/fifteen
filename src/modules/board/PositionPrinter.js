@@ -1,29 +1,34 @@
-import { readTileSizeFromCSS } from "../utils/cssReader"
+import {readTileSizeFromCSS} from "../utils/cssReader"
+import {Position} from "../utils/position.js";
 
 export {PositionPrinter}
 
 
 class PositionPrinter {
-    #tileWidth
+    #tileSize
 
     constructor() {
-        this.updateTileWidth()
+        this.updateTileSize()
     }
 
 
-    get tileWidth() {
-        return this.#tileWidth
+    get tileSize() {
+        return this.#tileSize
     }
 
-    updateTileWidth() {
-        this.#tileWidth = readTileSizeFromCSS()
+    updateTileSize() {
+        this.#tileSize = readTileSizeFromCSS()
     }
 
     toHTMLPosition(x, y) {
-        return [`${x * this.#tileWidth}px`, `${y * this.#tileWidth}px`]
+        const position = new Position(x, y)
+        const result = position.multiply(this.#tileSize)
+        return result.asHTMLArray()
     }
 
     fromHTMLPosition(x, y) {
-        return [parseInt(x) / this.#tileWidth, parseInt(y) / this.#tileWidth]
+        const position = new Position(x,y)
+        const result = position.divide(this.#tileSize)
+        return result.asArray()
     }
 }

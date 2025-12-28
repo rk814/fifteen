@@ -9,32 +9,32 @@ describe("position class", () => {
     })
 
     describe("fromElementStyle", () => {
-        test("should create position from left and top values", ()=>{
+        test("should create position from left and top values", () => {
             const element = document.createElement("div")
             element.style.left = "1px"
             element.style.top = "2px"
 
             const actual = Position.fromElementStyle(element);
 
-            expect(actual).toEqual(new Position(1,2))
+            expect(actual).toEqual(new Position(1, 2))
         })
 
-        test("should create position from bottom and right values", ()=>{
+        test("should create position from bottom and right values", () => {
             const element = document.createElement("div")
             element.style.right = "1px"
             element.style.bottom = "2px"
 
             const actual = Position.fromElementStyle(element);
 
-            expect(actual).toEqual(new Position(1,2))
+            expect(actual).toEqual(new Position(1, 2))
         })
 
-        test("should create position 0,0 when non values are present", ()=>{
+        test("should create position 0,0 when non values are present", () => {
             const element = document.createElement("div")
 
             const actual = Position.fromElementStyle(element);
 
-            expect(actual).toEqual(new Position(0,0))
+            expect(actual).toEqual(new Position(0, 0))
         })
     })
 
@@ -93,5 +93,42 @@ describe("position class", () => {
         const actual = pos1.subtract(pos2)
 
         expect(actual).toEqual(new Position(3, 8))
+    })
+
+    test("should return array of string values with px suffix", () => {
+        const pos = new Position(1, 2)
+
+        const actual = pos.asHTMLArray()
+
+        expect(actual).toContainEqual("1px")
+        expect(actual).toContainEqual("2px")
+    })
+
+    test.each([
+        [1, 2, 1, 1, 2],
+        [1, 2, 2, 2, 4],
+        [1, 2, 0, 0, 0],
+        [1, 2, 10, 10, 20],
+    ])("should return new position multiply by proper value", (x, y, value, expectedX, expectedY) => {
+        const pos = new Position(x, y)
+
+        const actual = pos.multiply(value)
+
+        expect(actual.x).toEqual(expectedX)
+        expect(actual.y).toEqual(expectedY)
+    })
+
+    test.each([
+        [1, 2, 1, 1, 2],
+        [2, 4, 2, 1, 2],
+        [1, 2, 2, 0, 1],
+        [10, 20, 10, 1, 2],
+    ])("should return new position divided by proper value", (x, y, value, expectedX, expectedY) => {
+        const pos = new Position(x, y)
+
+        const actual = pos.divide(value)
+
+        expect(actual.x).toEqual(expectedX)
+        expect(actual.y).toEqual(expectedY)
     })
 })

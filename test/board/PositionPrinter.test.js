@@ -22,18 +22,18 @@ describe("PositionPrinter", () => {
         const printer = new PositionPrinter()
 
         expect(readTileSizeFromCSS).toHaveBeenCalled()
-        expect(printer.tileWidth).toEqual(5)
+        expect(printer.tileSize).toEqual(5)
     })
 
-    test("updateTileWidth", () => {
+    test("updateTileSize", () => {
         readTileSizeFromCSS.mockReset()
         readTileSizeFromCSS.mockImplementationOnce(() => 5).mockImplementationOnce(() => 10)
 
         const printer = new PositionPrinter()
-        printer.updateTileWidth()
+        printer.updateTileSize()
 
         expect(readTileSizeFromCSS).toHaveBeenCalledTimes(2)
-        expect(printer.tileWidth).toEqual(10)
+        expect(printer.tileSize).toEqual(10)
     })
 
     test.each([

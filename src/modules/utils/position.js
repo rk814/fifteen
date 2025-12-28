@@ -3,8 +3,8 @@ export class Position {
     #y
 
     constructor(x, y) {
-        this.#x = x
-        this.#y = y
+        this.#x = parseInt(x)
+        this.#y = parseInt(y)
     }
 
     static fromElementStyle(element) {
@@ -28,6 +28,10 @@ export class Position {
         return [this.#x, this.#y]
     }
 
+    asHTMLArray() {
+        return [`${this.#x}px`, `${this.#y}px`]
+    }
+
     compareTo(other) {
         this.#validateClass(other);
         if (this.#y > other.y || (this.#y === other.y && this.#x > other.x)) {
@@ -42,6 +46,14 @@ export class Position {
     subtract(other) {
         this.#validateClass(other)
         return new Position(this.#x - other.x, this.#y - other.y)
+    }
+
+    multiply(value) {
+        return new Position(this.#x * value, this.#y * value)
+    }
+
+    divide(value) {
+        return new Position(this.#x / value, this.#y / value)
     }
 
     #validateClass(other) {
