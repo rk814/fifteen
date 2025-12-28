@@ -51,9 +51,7 @@ class Board {
         return this.#printer.toHTMLPosition(x, y)
     }
 
-    getTileByHTMLPosition(position) {
-        const x = parseInt(position[0])
-        const y = parseInt(position[1]) // todo separate class?
+    getTileByHTMLPosition(x, y) {
         return this.#printer.fromHTMLPosition(x, y)
     }
 
@@ -98,7 +96,7 @@ class Board {
         return this.#width % 2 !== 0 && inversions % 2 === 0
     }
 
-    #isAlreadySolved(inversions){
+    #isAlreadySolved(inversions) {
         return inversions === 0
     }
 

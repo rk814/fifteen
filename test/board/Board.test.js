@@ -112,19 +112,19 @@ describe("Board", () => {
     })
 
     test.each([
-        [["0px", "40px"], [0, 40]],
-        [["40px", "0px"], [40, 0]],
-        [["40px", "80px"], [40, 80]],
-        [["40px", "40px"], [40, 40]],
-        [["80px", "80px"], [80, 80]]
-    ])("getTileByHTMLPosition", (position, expected) => {
+        ["0px", "40px"],
+        ["40px", "0px"],
+        ["40px", "80px"],
+        ["40px", "40px"],
+        ["80px", "80px"]
+    ])("getTileByHTMLPosition", (x,y) => {
         const board = new Board(3, 3, mockPrinter)
         board.position = [3, 6, 1, 0, 8, 7, 2, 4, 5]
 
-        const actual = board.getTileByHTMLPosition(position)
+        const actual = board.getTileByHTMLPosition(x,y)
 
         expect(actual).toEqual("test")
-        expect(mockPrinter.fromHTMLPosition).toHaveBeenCalledWith(expected[0], expected[1])
+        expect(mockPrinter.fromHTMLPosition).toHaveBeenCalledWith(x, y)
     })
 
     test("updateTileWidth", () => {
