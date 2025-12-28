@@ -199,8 +199,8 @@ class Position {
     #y
 
     constructor(x, y) {
-        this.#x = x
-        this.#y = y
+        this.#x = parseInt(x)
+        this.#y = parseInt(y)
     }
 
     static fromElementStyle(element) {
@@ -224,6 +224,10 @@ class Position {
         return [this.#x, this.#y]
     }
 
+    asHTMLArray() {
+        return [`${this.#x}px`, `${this.#y}px`]
+    }
+
     compareTo(other) {
         this.#validateClass(other);
         if (this.#y > other.y || (this.#y === other.y && this.#x > other.x)) {
@@ -238,6 +242,14 @@ class Position {
     subtract(other) {
         this.#validateClass(other)
         return new Position(this.#x - other.x, this.#y - other.y)
+    }
+
+    multiply(value) {
+        return new Position(this.#x * value, this.#y * value)
+    }
+
+    divide(value) {
+        return new Position(this.#x / value, this.#y / value)
     }
 
     #validateClass(other) {
@@ -494,13 +506,13 @@ var __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
 (() => {
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _moduls_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1);
+/* harmony import */ var _modules_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1);
 /* harmony import */ var _fifteen_config_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(11);
 
 
 
 
-(0,_moduls_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.startGame)(_fifteen_config_js__WEBPACK_IMPORTED_MODULE_1__["default"])
+(0,_modules_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.startGame)(_fifteen_config_js__WEBPACK_IMPORTED_MODULE_1__["default"])
 })();
 
 /******/ })()
