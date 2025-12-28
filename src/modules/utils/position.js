@@ -28,10 +28,6 @@ export class Position {
         return [this.#x, this.#y]
     }
 
-    asHTMLArray() {
-        return [`${this.#x}px`, `${this.#y}px`]
-    }
-
     compareTo(other) {
         this.#validateClass(other);
         if (this.#y > other.y || (this.#y === other.y && this.#x > other.x)) {

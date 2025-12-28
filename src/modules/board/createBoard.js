@@ -1,22 +1,18 @@
 import {currentLevel} from "../game/startGame.js";
 import {readTileSizeFromCSS} from "../utils/cssReader.js";
-import {popRandom} from "../utils/arrayUtils.js";
-import {Position} from "../utils/position.js";
+import {Board} from "./Board.js";
 
 
 let container
 
-export function createBoard() {
+export function createBoard() { // todo rename to createGame
     container = document.querySelector('.game-container')
     const tileSize = readTileSizeFromCSS()
-    const positions = createTilesPositions(tileSize)
-    const emptyTilePosition = positions.pop()
 
     setBoardSize(tileSize)
     setBoardColor()
     boldActiveLevelButton()
-    createTiles(positions)
-    createEmptyTile(emptyTilePosition)
+    createTiles(tileSize)
 }
 
 function setBoardSize(tileSize) {
@@ -41,30 +37,20 @@ function boldActiveLevelButton() {
     })
 }
 
-function createTilesPositions(tileSize) {
-    const array = [];
-    for (let y = 0; y < currentLevel.boardSize.y; y++) {
-        for (let x = 0; x < currentLevel.boardSize.x; x++) {
-            array.push(new Position(x * tileSize, y * tileSize))
-        }
+function createTiles(tileSize) {
+    const board = new Board(currentLevel.boardSize.x, currentLevel.boardSize.y)
+
+    for (let i = 1; i < board.board.length; i++) {
+        const position = board.getPosition(i).multiply(tileSize)
+        createTile(position, i, i)
     }
-    return array
+    createEmptyTile(board.getPosition(0).multiply(tileSize))
 }
 
-function createTiles(positions) {
-    const numTiles = positions.length
-    let number = 1
-    while (number <= numTiles) {
-        const position = popRandom(positions)
-        createTile(position, String(number), String(number))
-        number++
-    }
-}
-
-function createTile(position, id, text = "") {
+function createTile(position, id, text) {
     let tile = document.createElement('div')
-    tile.id = id
-    tile.textContent = text
+    tile.id = String(id)
+    tile.textContent = String(text)
     tile.className = 'game-tile'
     tile.style.left = `${position.x}px`
     tile.style.top = `${position.y}px`
@@ -72,5 +58,5 @@ function createTile(position, id, text = "") {
 }
 
 function createEmptyTile(position) {
-    createTile(position, "empty")
+    createTile(position, "empty", "")
 }

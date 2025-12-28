@@ -5,20 +5,23 @@ jest.mock("../../src/modules/game/startGame.js", () => ({currentLevel: jest.fn()
 
 jest.mock("../../src/modules/utils/cssReader.js", () => ({readTileSizeFromCSS: jest.fn()}))
 
-jest.mock("../../src/modules/utils/arrayUtils.js", () => ({
-    popRandom: (array) => {
-        const pseudoRandomIndex = [0, 1, 1, 0, 4, 3, 6, 2, 6, 9, 0, 10, 8, 12, 4, 7]
-        const size = array.length
-        const [element] = array.splice(pseudoRandomIndex[size - 1], 1)
-        return element
-    }
+jest.mock("../../src/modules/board/Board.js", () => ({
+    Board: jest.fn().mockImplementation((width, height) => {
+        const {Position} = jest.requireActual("../../src/modules/utils/position.js");
+        return {
+            board: Array(width * height).fill(0),
+            getPosition: jest.fn().mockImplementation((index) => new Position(index % width, index / width))
+        }
+    })
 }))
+
 
 import {currentLevel} from "../../src/modules/game/startGame.js"
 
 import {readTileSizeFromCSS} from "../../src/modules/utils/cssReader.js"
 
 import {createBoard} from "../../src/modules/board/createBoard.js"
+
 
 describe("setup board", () => {
     describe("create board", () => {
@@ -34,7 +37,6 @@ describe("setup board", () => {
 
             currentLevel.id = "easy"
             currentLevel.boardSize = {x: 4, y: 4}
-
         })
 
 
@@ -67,6 +69,7 @@ describe("setup board", () => {
             createBoard()
 
             const allTiles = Array.from(container.children).filter(child => child.classList.contains("game-tile"))
+
             const numberedTiles = allTiles.filter(tile => tile.textContent.match(/\d{1,2}/))
             expect(numberedTiles.length).toBe(15)
         })
@@ -138,18 +141,6 @@ describe("setup board", () => {
             expect(result.some(n => n === 0)).toBeFalsy()
         })
 
-        test("empty tile should be on last position", () => {
-            createBoard()
-
-            const emptyTile = document.querySelector("#empty")
-            const left = emptyTile.style.left
-            expect(left).toMatch(/\d+px/)
-            expect(parseInt(left, 10)).toBe(150)
-
-            const top = emptyTile.style.top
-            expect(top).toMatch(/\d+px/)
-            expect(parseInt(top, 10)).toBe(150)
-        })
         test("all positions should be within border size", () => {
             createBoard()
 

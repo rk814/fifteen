@@ -1,4 +1,4 @@
-import {PositionPrinter} from "./PositionPrinter.js"
+import {Position} from "../utils/position.js";
 
 export {Board}
 
@@ -7,12 +7,9 @@ export {Board}
  *
  * Generates and manages random positions for the tiles.
  *
- * The array `positions` maps tile numbers to board positions.
- * - The **value** in the array is the tile number.
- * - The **index** at that index is the tile’s position on the board,
- *   counted from left to right, row by row.
+ * The array `board` maps tile numbers to board positions.
+ * It is a flat 2D array from left to right, row by row.
  *
- * Index `0` represents the top-left corner.
  * The tile number `0` represents the empty space.
  *
  * Example (3×3 board):
@@ -23,15 +20,13 @@ export {Board}
  *   - Tile 8 is at position 8 (bottom-right corner)
  */
 class Board {
-    #board = []
+    #board
     #width
     #height
-    #printer
 
-    constructor(width, height, printer = new PositionPrinter()) {
+    constructor(width, height) {
         this.#width = width
         this.#height = height
-        this.#printer = printer
         this.#createNewBoard()
     }
 
@@ -44,19 +39,11 @@ class Board {
         this.#board = value
     }
 
-    getHTMLPosition(tileNumber) {
+    getPosition(tileNumber) {
         const pos = this.#board.indexOf(tileNumber)
         const x = pos % this.#width
         const y = Math.floor(pos / this.#width)
-        return this.#printer.toHTMLPosition(x, y)
-    }
-
-    getTileByHTMLPosition(x, y) {
-        return this.#printer.fromHTMLPosition(x, y)
-    }
-
-    updateTileSize() {
-        this.#printer.updateTileSize()
+        return new Position(x, y)
     }
 
     #createNewBoard() {

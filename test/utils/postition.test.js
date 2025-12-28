@@ -98,10 +98,10 @@ describe("position class", () => {
     test("should return array of string values with px suffix", () => {
         const pos = new Position(1, 2)
 
-        const actual = pos.asHTMLArray()
+        const actual = pos.asArray()
 
-        expect(actual).toContainEqual("1px")
-        expect(actual).toContainEqual("2px")
+        expect(actual).toContainEqual(1)
+        expect(actual).toContainEqual(2)
     })
 
     test.each([
