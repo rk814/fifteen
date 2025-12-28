@@ -5,7 +5,7 @@ import {Board} from "./Board.js";
 
 let container
 
-export function createBoard() { // todo rename to createGame
+export function createBoard() {
     container = document.querySelector('.game-container')
     const tileSize = readTileSizeFromCSS()
 

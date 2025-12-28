@@ -71,9 +71,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _game_startGame_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1);
 /* harmony import */ var _utils_cssReader_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4);
-/* harmony import */ var _utils_arrayUtils_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(5);
-/* harmony import */ var _utils_position_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(6);
-
+/* harmony import */ var _Board_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(5);
 
 
 
@@ -84,20 +82,17 @@ let container
 function createBoard() {
     container = document.querySelector('.game-container')
     const tileSize = (0,_utils_cssReader_js__WEBPACK_IMPORTED_MODULE_1__.readTileSizeFromCSS)()
-    const positions = createTilesPositions(tileSize)
-    const emptyTilePosition = positions.pop()
 
     setBoardSize(tileSize)
     setBoardColor()
     boldActiveLevelButton()
-    createTiles(positions)
-    createEmptyTile(emptyTilePosition)
+    createTiles(tileSize)
 }
 
 function setBoardSize(tileSize) {
     container.setAttribute('style',
-        `width: ${_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.currentLevel.boardSize.x * tileSize}px;
-        height: ${_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.currentLevel.boardSize.y * tileSize}px;`)
+        `width: ${_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.currentLevel.boardSize.width * tileSize}px;
+        height: ${_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.currentLevel.boardSize.height * tileSize}px;`)
 }
 
 function setBoardColor() {
@@ -116,30 +111,20 @@ function boldActiveLevelButton() {
     })
 }
 
-function createTilesPositions(tileSize) {
-    const array = [];
-    for (let y = 0; y < _game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.currentLevel.boardSize.y; y++) {
-        for (let x = 0; x < _game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.currentLevel.boardSize.x; x++) {
-            array.push(new _utils_position_js__WEBPACK_IMPORTED_MODULE_3__.Position(x * tileSize, y * tileSize))
-        }
+function createTiles(tileSize) {
+    const board = new _Board_js__WEBPACK_IMPORTED_MODULE_2__.Board(_game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.currentLevel.boardSize.width, _game_startGame_js__WEBPACK_IMPORTED_MODULE_0__.currentLevel.boardSize.height)
+
+    for (let i = 1; i < board.board.length; i++) {
+        const position = board.getPosition(i).multiply(tileSize)
+        createTile(position, i, i)
     }
-    return array
+    createEmptyTile(board.getPosition(0).multiply(tileSize))
 }
 
-function createTiles(positions) {
-    const numTiles = positions.length
-    let number = 1
-    while (number <= numTiles) {
-        const position = (0,_utils_arrayUtils_js__WEBPACK_IMPORTED_MODULE_2__.popRandom)(positions)
-        createTile(position, String(number), String(number))
-        number++
-    }
-}
-
-function createTile(position, id, text = "") {
+function createTile(position, id, text) {
     let tile = document.createElement('div')
-    tile.id = id
-    tile.textContent = text
+    tile.id = String(id)
+    tile.textContent = String(text)
     tile.className = 'game-tile'
     tile.style.left = `${position.x}px`
     tile.style.top = `${position.y}px`
@@ -147,7 +132,7 @@ function createTile(position, id, text = "") {
 }
 
 function createEmptyTile(position) {
-    createTile(position, "empty")
+    createTile(position, "empty", "")
 }
 
 
@@ -178,12 +163,111 @@ function readTileSizeFromCSS() {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   popRandom: () => (/* binding */ popRandom)
+/* harmony export */   Board: () => (/* binding */ Board)
 /* harmony export */ });
-function popRandom(array) {
-    const index = Math.random() * array.length | 0
-    const [randomElement] = array.splice(index, 1)
-    return randomElement
+/* harmony import */ var _utils_position_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(6);
+
+
+
+
+/**
+ * 15-puzzle game board.
+ *
+ * Generates and manages random positions for the tiles.
+ *
+ * The array `board` maps tile numbers to board positions.
+ * It is a flat 2D array from left to right, row by row.
+ *
+ * The tile number `0` represents the empty space.
+ *
+ * Example (3×3 board):
+ *   positions = [7, 4, 3, 0, 6, 1, 2, 5, 8]
+ *
+ *   - Tile 0 (empty space) is at position 3 (center-left corner)
+ *   - Tile 6 is at position 5 (center)
+ *   - Tile 8 is at position 8 (bottom-right corner)
+ */
+class Board {
+    #board
+    #width
+    #height
+
+    constructor(width, height) {
+        this.#width = width
+        this.#height = height
+        this.#createNewBoard()
+    }
+
+
+    get board() {
+        return this.#board
+    }
+
+    set board(value) {
+        this.#board = value
+    }
+
+    getPosition(tileNumber) {
+        const pos = this.#board.indexOf(tileNumber)
+        const x = pos % this.#width
+        const y = Math.floor(pos / this.#width)
+        return new _utils_position_js__WEBPACK_IMPORTED_MODULE_0__.Position(x, y)
+    }
+
+    #createNewBoard() {
+        let board
+        let inversions
+        do {
+            board = this.#generateRandomBoard()
+            inversions = this.#countInversions(board)
+        }
+        while (!(this.#isSolvable(board, inversions)) || this.#isAlreadySolved(inversions))
+        this.#board = board
+    }
+
+    #generateRandomBoard() {
+        const length = this.#width * this.#height
+        const numbers = Array.from({length: length}, (_, i) => i)
+
+        const result = []
+        while (numbers.length > 0) {
+            const start = Math.floor(Math.random() * numbers.length);
+            result.push(...numbers.splice(start, 1))
+        }
+        return result
+    }
+
+    #isSolvable(board, inversions) {
+        const emptyRow = this.#height - Math.floor(board.indexOf(0) / this.#width)
+
+        return (this.#isSolvableWhenWidthEven(inversions, emptyRow) || this.#isSolvableWhenWidthOdd(inversions))
+    }
+
+    #isSolvableWhenWidthEven(inversions, emptyRow) {
+        return this.#width % 2 === 0 && ((inversions + emptyRow) % 2 !== 0)
+    }
+
+    #isSolvableWhenWidthOdd(inversions) {
+        return this.#width % 2 !== 0 && inversions % 2 === 0
+    }
+
+    #isAlreadySolved(inversions) {
+        return inversions === 0
+    }
+
+    #countInversions = (board) => {
+        let inversions = 0
+        for (let i = 0; i < board.length; i++) {
+            for (let j = i + 1; j < board.length; j++) {
+                const pos1 = board[i]
+                const pos2 = board[j]
+                if (pos1 !== 0 && pos2 !== 0 && pos1 > pos2) {
+                    inversions++
+                }
+            }
+        }
+        return inversions
+    }
 }
 
 /***/ }),
@@ -222,10 +306,6 @@ class Position {
 
     asArray() {
         return [this.#x, this.#y]
-    }
-
-    asHTMLArray() {
-        return [`${this.#x}px`, `${this.#y}px`]
     }
 
     compareTo(other) {
@@ -314,6 +394,7 @@ function addLevelButtonsEvents() {
     })
 }
 
+
 /***/ }),
 /* 9 */
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
@@ -331,6 +412,8 @@ function restartBoard() {
     container = document.querySelector('.game-container')
     removeTiles()
     removeButtonColors()
+
+    removeCongrats()
     ;(0,_createBoard_js__WEBPACK_IMPORTED_MODULE_0__.createBoard)()
 }
 
@@ -345,8 +428,13 @@ function removeButtonColors() {
             classList.remove(className)
         }
     }
-
 }
+
+function removeCongrats() {
+    const msgBox = document.getElementById("game-message-box")
+    msgBox.textContent = ""
+}
+
 
 /***/ }),
 /* 10 */
@@ -429,13 +517,13 @@ __webpack_require__.r(__webpack_exports__);
 const config = {
     LEVELS: {
         easy: {
-            id: "easy", boardSize: {x: 4, y: 4},
+            id: "easy", boardSize: {width: 2, height: 2},
         },
         medium: {
-            id: "medium", boardSize: {x: 5, y: 5},
+            id: "medium", boardSize: {width: 5, height: 5},
         },
         hard: {
-            id: "hard", boardSize: {x: 6, y: 4},
+            id: "hard", boardSize: {width: 6, height: 4},
         },
     },
 
