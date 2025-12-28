@@ -5,7 +5,7 @@ import {test, describe, expect, jest, beforeEach, afterEach} from "@jest/globals
 describe("Board", () => {
 
     const mockPrinter = {
-        updateTileWidth: jest.fn(),
+        updateTileSize: jest.fn(),
         toHTMLPosition: jest.fn((x, y) => {
             return "test"
         }),
@@ -36,10 +36,10 @@ describe("Board", () => {
     test("constructor should generate unique and random positions", () => {
         const board = new Board(3, 3, mockPrinter)
 
-        expect(board.positions.length).toEqual(9)
-        expect(board.positions).not.toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
-        expect(board.positions).not.toEqual([1, 2, 3, 4, 5, 6, 7, 8, 0])
-        expect(board.positions.sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
+        expect(board.board.length).toEqual(9)
+        expect(board.board).not.toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
+        expect(board.board).not.toEqual([1, 2, 3, 4, 5, 6, 7, 8, 0])
+        expect(board.board.sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
     })
 
     test.each(Array.from({length: 50}))("constructor should generate solvable puzzles for the simplest case", () => {
@@ -58,7 +58,7 @@ describe("Board", () => {
             [3, 1, 2, 0],
             [3, 1, 0, 2],
 
-        ]).toContainEqual(board.positions)
+        ]).toContainEqual(board.board)
 
         expect([
                 [0, 1, 2, 3],
@@ -74,13 +74,13 @@ describe("Board", () => {
                 [3, 2, 1, 0],
                 [3, 2, 0, 1],
             ]
-        ).not.toContainEqual(board.positions)
+        ).not.toContainEqual(board.board)
     })
 
     test.each(Array.from({length: 50}))("constructor should generate solvable puzzles for odd width", () => {
         const board = new Board(5, 5, mockPrinter)
 
-        const inversions = getInversions(board.positions)
+        const inversions = getInversions(board.board)
 
         expect(inversions % 2 === 0).toBe(true)
     })
@@ -88,9 +88,9 @@ describe("Board", () => {
     test.each(Array.from({length: 50}))("constructor should generate solvable puzzles for even width", () => {
         const board = new Board(4, 4, mockPrinter)
 
-        const inversions = getInversions(board.positions)
+        const inversions = getInversions(board.board)
 
-        const emptyRow = 4 - Math.floor(board.positions.indexOf(0) / 4)
+        const emptyRow = 4 - Math.floor(board.board.indexOf(0) / 4)
 
         expect((inversions + emptyRow) % 2 !== 0).toBe(true)
     })
@@ -103,7 +103,7 @@ describe("Board", () => {
         [8, 1, 1],
     ])("getHTMLPosition", (tile, expectedX, expectedY) => {
         const board = new Board(3, 3, mockPrinter)
-        board.positions = [3, 6, 1, 0, 8, 7, 2, 4, 5]
+        board.board = [3, 6, 1, 0, 8, 7, 2, 4, 5]
 
         const actual = board.getHTMLPosition(tile)
 
@@ -130,8 +130,8 @@ describe("Board", () => {
     test("updateTileWidth", () => {
         const board = new Board(3, 3, mockPrinter)
 
-        board.updateTileWidth()
+        board.updateTileSize()
 
-        expect(mockPrinter.updateTileWidth).toHaveBeenCalled()
+        expect(mockPrinter.updateTileSize).toHaveBeenCalled()
     })
 })

@@ -23,7 +23,7 @@ export {Board}
  *   - Tile 8 is at position 8 (bottom-right corner)
  */
 class Board {
-    #positions = [] // todo rename
+    #board = []
     #width
     #height
     #printer
@@ -36,16 +36,16 @@ class Board {
     }
 
 
-    get positions() {
-        return this.#positions
+    get board() {
+        return this.#board
     }
 
-    set positions(positions) {
-        this.#positions = positions
+    set board(value) {
+        this.#board = value
     }
 
     getHTMLPosition(tileNumber) {
-        const pos = this.positions.indexOf(tileNumber)
+        const pos = this.#board.indexOf(tileNumber)
         const x = pos % this.#width
         const y = Math.floor(pos / this.#width)
         return this.#printer.toHTMLPosition(x, y)
@@ -55,22 +55,22 @@ class Board {
         return this.#printer.fromHTMLPosition(x, y)
     }
 
-    updateTileWidth() {
-        this.#printer.updateTileWidth()
+    updateTileSize() {
+        this.#printer.updateTileSize()
     }
 
     #createNewBoard() {
-        let positions
+        let board
         let inversions
         do {
-            positions = this.#generateShuffledPositions()
-            inversions = this.#countInversions(positions)
+            board = this.#generateRandomBoard()
+            inversions = this.#countInversions(board)
         }
-        while (!(this.#isSolvable(positions, inversions)) || this.#isAlreadySolved(inversions))
-        this.#positions = positions
+        while (!(this.#isSolvable(board, inversions)) || this.#isAlreadySolved(inversions))
+        this.#board = board
     }
 
-    #generateShuffledPositions() {
+    #generateRandomBoard() {
         const length = this.#width * this.#height
         const numbers = Array.from({length: length}, (_, i) => i)
 
@@ -82,8 +82,8 @@ class Board {
         return result
     }
 
-    #isSolvable(positions, inversions) {
-        const emptyRow = this.#height - Math.floor(positions.indexOf(0) / this.#width)
+    #isSolvable(board, inversions) {
+        const emptyRow = this.#height - Math.floor(board.indexOf(0) / this.#width)
 
         return (this.#isSolvableWhenWidthEven(inversions, emptyRow) || this.#isSolvableWhenWidthOdd(inversions))
     }
@@ -100,12 +100,12 @@ class Board {
         return inversions === 0
     }
 
-    #countInversions = (positions) => {
+    #countInversions = (board) => {
         let inversions = 0
-        for (let i = 0; i < positions.length; i++) {
-            for (let j = i + 1; j < positions.length; j++) {
-                const pos1 = positions[i]
-                const pos2 = positions[j]
+        for (let i = 0; i < board.length; i++) {
+            for (let j = i + 1; j < board.length; j++) {
+                const pos1 = board[i]
+                const pos2 = board[j]
                 if (pos1 !== 0 && pos2 !== 0 && pos1 > pos2) {
                     inversions++
                 }
