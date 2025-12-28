@@ -20,5 +20,3 @@ export function addLevelButtonsEvents() {
         }
     })
 }
-
-// todo congrats is not disappearing

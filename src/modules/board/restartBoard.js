@@ -6,6 +6,8 @@ export function restartBoard() {
     container = document.querySelector('.game-container')
     removeTiles()
     removeButtonColors()
+
+    removeCongrats()
     createBoard()
 }
 
@@ -20,5 +22,9 @@ function removeButtonColors() {
             classList.remove(className)
         }
     }
+}
 
+function removeCongrats() {
+    const msgBox = document.getElementById("game-message-box")
+    msgBox.textContent = ""
 }
