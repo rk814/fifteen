@@ -17,8 +17,8 @@ export function createBoard() { // todo rename to createGame
 
 function setBoardSize(tileSize) {
     container.setAttribute('style',
-        `width: ${currentLevel.boardSize.x * tileSize}px;
-        height: ${currentLevel.boardSize.y * tileSize}px;`)
+        `width: ${currentLevel.boardSize.width * tileSize}px;
+        height: ${currentLevel.boardSize.height * tileSize}px;`)
 }
 
 function setBoardColor() {
@@ -38,7 +38,7 @@ function boldActiveLevelButton() {
 }
 
 function createTiles(tileSize) {
-    const board = new Board(currentLevel.boardSize.x, currentLevel.boardSize.y)
+    const board = new Board(currentLevel.boardSize.width, currentLevel.boardSize.height)
 
     for (let i = 1; i < board.board.length; i++) {
         const position = board.getPosition(i).multiply(tileSize)

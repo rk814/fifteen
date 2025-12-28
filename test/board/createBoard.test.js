@@ -36,7 +36,7 @@ describe("setup board", () => {
             readTileSizeFromCSS.mockReturnValue(50)
 
             currentLevel.id = "easy"
-            currentLevel.boardSize = {x: 4, y: 4}
+            currentLevel.boardSize = {width: 4, height: 4}
         })
 
 
@@ -75,8 +75,8 @@ describe("setup board", () => {
         })
 
         test("board should have 8 tiles when board size is 3", () => {
-            currentLevel.boardSize.x = 3
-            currentLevel.boardSize.y = 3
+            currentLevel.boardSize.width = 3
+            currentLevel.boardSize.height = 3
 
             createBoard()
 

@@ -19,6 +19,7 @@ The game uses a configuration file that allows you to customize several elements
 - **default level** - Defines which level is loaded initially when the game starts.   
 
 Example of configuration file for 2 levels with easy as default level:
+
 ```js
 // fifteen.config.src
 
@@ -26,11 +27,11 @@ const config = {
     LEVELS: {
         easy: {
             id: "easy",
-            boardSize: {x: 3, y: 4}
-        },        
+            boardSize: {width: 3, height: 4}
+        },
         hard: {
             id: "hard",
-            boardSize: {x: 4, y: 4}
+            boardSize: {width: 4, width: 4}
         },
     },
     DEFAULT_LEVEL: "easy"

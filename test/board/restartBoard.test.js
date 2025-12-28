@@ -12,9 +12,9 @@ describe("boardRestart", () => {
 
 
     beforeEach(() => {
-        document.body.innerHTML = "<div class='game-container js-hard-border-color'>" +
-            "<button class='menu-level-button'></button>" +
-            "</div>"
+        document.body.innerHTML = "<div class='game-container js-hard-border-color'></div>" +
+            "<div id='game-message-box'>Congrats!</div>" +
+            "<button class='menu-level-button'></button>"
         container = document.querySelector(".game-container")
     })
 
@@ -38,6 +38,14 @@ describe("boardRestart", () => {
             restartBoard()
 
             expect(container.classList.contains("js-hard-border-color")).toBeFalsy()
+        })
+
+        test("congrats should be removed", () => {
+            restartBoard()
+
+            const msgBox = document.getElementById('game-message-box')
+
+            expect(msgBox.textContent).toEqual("")
         })
     })
 })

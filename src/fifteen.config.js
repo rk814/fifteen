@@ -1,13 +1,13 @@
 const config = {
     LEVELS: {
         easy: {
-            id: "easy", boardSize: {x: 2, y: 2}, // todo width height
+            id: "easy", boardSize: {width: 2, height: 2},
         },
         medium: {
-            id: "medium", boardSize: {x: 5, y: 5},
+            id: "medium", boardSize: {width: 5, height: 5},
         },
         hard: {
-            id: "hard", boardSize: {x: 6, y: 4},
+            id: "hard", boardSize: {width: 6, height: 4},
         },
     },
 
